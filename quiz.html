@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do You Need a Consultant? A Quick Self Check | Daybreak Business Works</title>
+<meta name="description" content="A free 3 to 4 minute quiz for small business owners. Find out whether you need a consultant, fractional help, or not yet. Honest answer, instant results.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.daybreakbusinessworks.com/quiz.html">
+<meta name="theme-color" content="#14213D">
+<style>
+  :root{
+    --ink:#1f2a37; --muted:#5b6675; --sand:#faf6ef; --card:#ffffff;
+    --sun:#F0B429; --sun-dark:#8a6208; --deep:#14213D; --sky:#8CC4EA; --mist:#e6f2fb; --line:#e3ddd0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--sand);line-height:1.6;font-size:18px}
+  h1,h2,h3,.btn,nav,.eyebrow,.tag,button,label,.opt{font-family:"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  header{padding:14px 0;background:var(--deep)}
+  header .wrap{max-width:1000px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 24px}
+  .brand{display:block;line-height:0}
+  .brand img{height:50px;width:auto}
+  nav{display:flex;align-items:center;gap:22px}
+  nav a{color:#c5d3e0;text-decoration:none;font-size:15px}
+  nav a:hover{color:var(--sun)}
+  nav a.navbtn{background:var(--sun);color:var(--deep);font-weight:700;padding:9px 16px;border-radius:7px}
+  main{padding:40px 0 64px;min-height:70vh}
+  .eyebrow{color:var(--sun-dark);text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:700;margin:0 0 12px}
+  h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 16px;color:var(--deep)}
+  h2{font-size:26px;color:var(--deep);margin:0 0 14px;line-height:1.25}
+  .lead{font-size:19px;color:var(--muted);margin:0 0 26px}
+  .btn,button.btn{display:inline-block;background:var(--sun);color:var(--deep);text-decoration:none;font-weight:700;padding:14px 26px;border-radius:8px;font-size:16px;border:0;cursor:pointer}
+  .btn:hover{background:#d99a12}
+  .btn.alt{background:transparent;color:var(--deep);border:2px solid var(--deep);padding:12px 24px}
+  .btn.alt:hover{background:var(--deep);color:#fff}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 24px}
+  .progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 0 8px}
+  .progress div{height:100%;background:var(--sun);width:0;transition:width .25s}
+  .count{font-family:"Helvetica Neue",Arial,sans-serif;font-size:14px;color:var(--muted);margin:0 0 18px}
+  .area{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sun-dark);margin:0 0 6px}
+  .opts{display:grid;gap:10px;margin:18px 0 0}
+  .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:14px 16px;font-size:17px;color:var(--ink);cursor:pointer;line-height:1.4}
+  .opt:hover,.opt:focus{border-color:var(--sky);background:var(--mist);outline:none}
+  .opt.sel{border-color:var(--deep);background:var(--mist)}
+  .nav2{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+  .linkbtn{background:none;border:0;color:var(--muted);font-size:15px;cursor:pointer;text-decoration:underline;padding:6px 0}
+  textarea,input[type=email]{width:100%;font-family:Georgia,serif;font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  textarea{min-height:90px;resize:vertical}
+  label.q{display:block;font-weight:700;color:var(--deep);margin:0 0 6px;font-size:17px}
+  .field{margin:0 0 20px}
+  .tier{display:inline-block;background:var(--deep);color:#fff;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;border-radius:8px;padding:6px 14px;font-size:15px;margin:0 0 12px}
+  .score{font-family:"Helvetica Neue",Arial,sans-serif;font-size:15px;color:var(--muted);margin:0 0 14px}
+  .areas{display:grid;gap:12px;margin:14px 0 22px}
+  .areabox{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:10px;padding:14px 18px}
+  .areabox strong{font-family:"Helvetica Neue",Arial,sans-serif;color:var(--deep);display:block;margin-bottom:2px}
+  .areabox span{color:var(--muted);font-size:17px}
+  .fit{background:var(--mist);border-radius:12px;padding:20px 22px;margin:0 0 22px}
+  .fit h3{margin:0 0 6px;font-size:18px;color:var(--deep)}
+  .fit p{margin:0 0 8px}
+  .fit p:last-child{margin:0}
+  .emailbox{border-top:1px solid var(--line);margin-top:26px;padding-top:22px}
+  .small{font-size:15px;color:var(--muted)}
+  .hide{display:none}
+  .ok{color:#256b3a;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700}
+  footer{padding:26px 0;color:var(--muted);font-size:15px;text-align:center}
+  @media (max-width:640px){nav a:not(.navbtn){display:none}.card{padding:20px 16px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="daybreak-logo.svg" alt="Daybreak Business Works" width="248" height="50"></a>
+    <nav>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#results">Results</a>
+      <a href="index.html#about">About</a>
+      <a class="navbtn" href="https://calendly.com/brian-rucker-daybreakbusinessworks/30min">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- Intro -->
+    <div id="intro">
+      <p class="eyebrow">A quick self check</p>
+      <h1>Do you really need a consultant?</h1>
+      <p class="lead">Eleven short questions, about 3 to 4 minutes. You get your result right away, with your top three problem areas and an honest answer on what kind of help fits. If the answer is "not yet," I will tell you that.</p>
+      <button class="btn" id="startBtn" type="button">Start the quiz</button>
+      <p class="small" style="margin-top:14px">No sign up needed. Your answers stay in your browser unless you choose to send them.</p>
+    </div>
+
+    <!-- Optional opening questions -->
+    <div id="about" class="hide">
+      <div class="card">
+        <p class="eyebrow">Before we start (all optional)</p>
+        <div class="field">
+          <label class="q" for="size">About how many people work in your business?</label>
+          <select id="size" style="width:100%;font-size:17px;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fff">
+            <option value="">Skip</option><option>Just me</option><option>2 to 9</option><option>10 to 24</option><option>25 to 50</option><option>More than 50</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="q" for="industry">Which best describes your business?</label>
+          <select id="industry" style="width:100%;font-size:17px;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fff">
+            <option value="">Skip</option><option>Healthcare or senior care</option><option>Professional services</option><option>Trades or construction</option><option>Retail or hospitality</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="q" for="frustration">In your own words, what is the biggest frustration right now?</label>
+          <textarea id="frustration" maxlength="600" placeholder="A sentence or two is plenty."></textarea>
+        </div>
+        <button class="btn" id="beginBtn" type="button">Continue to the questions</button>
+      </div>
+    </div>
+
+    <!-- Questions -->
+    <div id="quiz" class="hide" aria-live="polite">
+      <div class="progress"><div id="bar"></div></div>
+      <p class="count" id="count"></p>
+      <div class="card">
+        <p class="area" id="qarea"></p>
+        <h2 id="qtext"></h2>
+        <div class="opts" id="opts"></div>
+        <div class="nav2">
+          <button class="linkbtn" id="backBtn" type="button">Back</button>
+          <span class="small">Pick the closest fit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="result" class="hide" aria-live="polite">
+      <p class="eyebrow">Your result</p>
+      <span class="tier" id="rtier"></span>
+      <h1 id="rhead"></h1>
+      <p class="score" id="rscore"></p>
+      <p id="rbody"></p>
+
+      <h2>Your top three areas to look at</h2>
+      <div class="areas" id="rareas"></div>
+
+      <div class="fit">
+        <h3 id="rfithead"></h3>
+        <p id="rfit"></p>
+        <p id="rnext"></p>
+      </div>
+
+      <a class="btn" id="bookBtn" href="https://calendly.com/brian-rucker-daybreakbusinessworks/30min">Book a free 30 minute call</a>
+      <button class="btn alt" id="againBtn" type="button" style="margin-left:8px">Retake the quiz</button>
+
+      <div class="emailbox">
+        <h3 style="margin:0 0 6px;font-family:'Helvetica Neue',Arial,sans-serif;color:var(--deep)">Want me to follow up personally? (optional)</h3>
+        <p class="small" style="margin:0 0 12px">Leave your email and I will send you a short note about your results. No newsletter, no mailing list, and I will not share your address.</p>
+        <form id="emailForm">
+          <input type="checkbox" name="botcheck" class="hide" tabindex="-1" autocomplete="off">
+          <div class="field" style="margin-bottom:12px">
+            <label class="q" for="email" style="font-weight:400">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email">
+          </div>
+          <button class="btn" type="submit" id="sendBtn">Send me a note</button>
+          <p class="small" id="sendMsg" style="margin-top:10px"></p>
+        </form>
+      </div>
+
+      <p class="small" style="margin-top:26px">This is a quick self check, not a full review. Your answers are not shared unless you submit your email above, and then only with me.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Daybreak Business Works &middot; Sonoma, CA &middot; <a href="index.html" style="color:inherit">Back to home</a></div>
+</footer>
+
+<script>
+(function(){
+  // Web3Forms access key. Replace with your key from web3forms.com (sent to the email you register).
+  var WEB3FORMS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+
+  var AREAS = ["Win","Welcome","Keep","See","Team"];
+  var AREA_MAX = {Win:9, Welcome:6, Keep:6, See:6, Team:6};
+
+  var QUESTIONS = [
+    {a:"Win", q:"Is new business steady from month to month?", o:[
+      "Yes, it is steady and predictable.",
+      "Mostly steady, with a slow month now and then.",
+      "It swings up and down, and I am rarely sure what is coming.",
+      "It has been dropping, or it has stalled."]},
+    {a:"Win", q:"Do you know where your best customers come from?", o:[
+      "Yes, I track it and know what works.",
+      "Roughly, from memory.",
+      "I have a guess, but no real numbers.",
+      "No idea. They just show up."]},
+    {a:"Win", q:"How fast does someone get a reply when they reach out?", o:[
+      "Same day, every time.",
+      "Within a day or two.",
+      "Whenever I get to it.",
+      "Some inquiries slip through and never get answered."]},
+    {a:"Welcome", q:"When someone says yes, what happens next?", o:[
+      "A clear, written process that everyone follows.",
+      "A loose routine that works most of the time.",
+      "It depends on who is handling it.",
+      "We scramble each time."]},
+    {a:"Welcome", q:"Do your inquiries turn into customers at a rate you are happy with?", o:[
+      "Yes, and I know the number.",
+      "It is decent, but I could not say exactly.",
+      "It is lower than I want.",
+      "I do not know, and I suspect we lose a lot of them."]},
+    {a:"Keep", q:"Do customers come back and send others your way?", o:[
+      "Consistently. Referrals are a big part of our growth.",
+      "Fairly often.",
+      "Rarely.",
+      "Rarely, and I am not sure why."]},
+    {a:"Keep", q:"After the sale, is follow up consistent?", o:[
+      "Yes, we check in on a set schedule.",
+      "We try to, when things are calm.",
+      "Only when there is a problem.",
+      "Once a customer is signed, we mostly move on."]},
+    {a:"See", q:"Can you see your pipeline and key numbers in one place?", o:[
+      "Yes, a dashboard or tracker I trust.",
+      "A spreadsheet that is mostly current.",
+      "It is mostly in my head or scattered across files.",
+      "I do not track it."]},
+    {a:"See", q:"How confident are you in next quarter's revenue?", o:[
+      "Very confident. I have a forecast I believe.",
+      "Fairly confident.",
+      "Not very. It is mostly a guess.",
+      "Not at all."]},
+    {a:"Team", q:"Is the person or team responsible for sales or business development hitting goals?", o:[
+      "Yes, consistently.",
+      "Mostly.",
+      "I am not sure, because the goals are not clear.",
+      "No, or nobody really owns it."]},
+    {a:"Team", q:"Who owns growth in your business today?", o:[
+      "A dedicated leader with a plan.",
+      "Me, with a capable team supporting me.",
+      "Me, squeezed in around everything else.",
+      "Nobody. It happens when it happens."]}
+  ];
+
+  var AREA_TEXT = {
+    Win:"Bringing in steady, qualified business. Sales, referral partners and a fast reply are where this one leaks.",
+    Welcome:"What happens once someone says yes. Intake and first impressions decide whether inquiries become customers.",
+    Keep:"Follow up after the sale. Customers who feel looked after come back and send others your way.",
+    See:"Seeing your numbers. Without a simple tracker or forecast, it is hard to spot a leak before it costs you.",
+    Team:"Who owns growth. Clear goals and the right person in the seat make everything else easier."
+  };
+
+  var TIERS = [
+    {max:9, name:"In good shape", head:"You are in good shape.",
+     body:"Your business looks healthy. You have a steady flow of work, you know your numbers, and someone owns growth. Honestly, you probably do not need a consultant right now.",
+     fithead:"Best fit: not yet",
+     fit:"Keep doing what you are doing. Check back in about six months, or sooner if something changes, like a new hire, a slow quarter or a plan to expand.",
+     next:"If anything still feels off, a free 30 minute call is an easy way to get a second opinion."},
+    {max:18, name:"A few leaks", head:"You have a few leaks.",
+     body:"Nothing is broken, but a few things are costing you time or customers. These are usually fixable without a big commitment.",
+     fithead:"Best fit: a small project or a Growth Snapshot",
+     fit:"A small project, like a tracker or a follow up routine, or a two week Growth Snapshot is often the right size of help.",
+     next:"Next step: book a free 30 minute call to talk through your top three areas."},
+    {max:26, name:"Real bottlenecks", head:"You have real bottlenecks.",
+     body:"Several parts of the path from first call to loyal customer are slowing you down, and it is probably holding back revenue.",
+     fithead:"Best fit: a Growth Snapshot",
+     fit:"A two week Growth Snapshot would show where the biggest leaks are and give you a 90 day plan.",
+     next:"Next step: book a free 30 minute call. I will tell you honestly which level fits."},
+    {max:33, name:"Growth is stalling", head:"Growth is stalling.",
+     body:"Growth needs an owner and a plan right now, and it is hard to do alone.",
+     fithead:"Best fit: a Fractional BD Lead conversation",
+     fit:"A part time senior business development lead, without a full time salary, could be the right fit. We would start with a conversation about what is happening and what you need most.",
+     next:"Next step: book a free 30 minute call."}
+  ];
+
+  var $ = function(id){return document.getElementById(id)};
+  var idx = 0, answers = [], profile = {}, lastResult = null;
+
+  function show(id){["intro","about","quiz","result"].forEach(function(s){$(s).classList.toggle("hide", s!==id)}); window.scrollTo(0,0);}
+
+  function render(){
+    var q = QUESTIONS[idx];
+    $("qarea").textContent = q.a;
+    $("qtext").textContent = q.q;
+    $("count").textContent = "Question " + (idx+1) + " of " + QUESTIONS.length;
+    $("bar").style.width = (idx/QUESTIONS.length*100) + "%";
+    var box = $("opts"); box.innerHTML = "";
+    q.o.forEach(function(text, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt" + (answers[idx]===i ? " sel" : "");
+      b.textContent = text;
+      b.addEventListener("click", function(){ answers[idx] = i; next(); });
+      box.appendChild(b);
+    });
+    $("backBtn").style.visibility = idx===0 ? "hidden" : "visible";
+  }
+
+  function next(){
+    if(idx < QUESTIONS.length-1){ idx++; render(); }
+    else { finish(); }
+  }
+
+  function compute(ans){
+    var area = {Win:0,Welcome:0,Keep:0,See:0,Team:0}, total = 0;
+    QUESTIONS.forEach(function(q,i){ var s = ans[i]||0; area[q.a]+=s; total+=s; });
+    var ranked = AREAS.map(function(n,order){return {n:n, s:area[n], pct:area[n]/AREA_MAX[n], order:order}})
+      .sort(function(x,y){return y.pct-x.pct || x.order-y.order});
+    var tier = TIERS.filter(function(t){return total<=t.max})[0];
+    var fithead = tier.fithead, fit = tier.fit;
+    var top = ranked[0].n;
+    if(tier===TIERS[1] && top==="See"){ fithead="Best fit: a small project"; fit="Your biggest gap is visibility, so a simple tracker or dashboard is a good first project. A two week Growth Snapshot is the next step up if you want the full picture."; }
+    if(tier===TIERS[1] && top==="Team"){ fithead="Best fit: a Team and Hiring Review"; fit="Your biggest gap is who owns growth, so a four week Team and Hiring Review may be the right size of help. A small project or Growth Snapshot is the lighter option."; }
+    if(tier===TIERS[2] && (top==="Team" || area.Team>=4)){ fithead="Best fit: a Team and Hiring Review, plus a Growth Snapshot"; fit="Your team and ownership score is high, so a four week Team and Hiring Review is worth a look. A two week Growth Snapshot would show the biggest leaks across the whole path."; }
+    return {total:total, area:area, ranked:ranked, tier:tier, fithead:fithead, fit:fit};
+  }
+
+  function finish(){
+    $("bar").style.width = "100%";
+    var r = compute(answers); lastResult = r;
+    $("rtier").textContent = r.tier.name;
+    $("rhead").textContent = r.tier.head;
+    $("rscore").textContent = "Your score: " + r.total + " out of 33. Lower is healthier.";
+    $("rbody").textContent = r.tier.body;
+    var box = $("rareas"); box.innerHTML = "";
+    r.ranked.slice(0,3).forEach(function(a, i){
+      var d = document.createElement("div"); d.className = "areabox";
+      var s = document.createElement("strong"); s.textContent = (i+1) + ". " + a.n;
+      var t = document.createElement("span"); t.textContent = AREA_TEXT[a.n];
+      d.appendChild(s); d.appendChild(t); box.appendChild(d);
+    });
+    $("rfithead").textContent = r.fithead;
+    $("rfit").textContent = r.fit;
+    $("rnext").textContent = r.tier.next;
+    $("sendMsg").textContent = ""; $("sendMsg").className = "small";
+    show("result");
+  }
+
+  $("startBtn").addEventListener("click", function(){ show("about"); });
+  $("beginBtn").addEventListener("click", function(){
+    profile = {size:$("size").value, industry:$("industry").value, frustration:$("frustration").value.trim()};
+    idx = 0; answers = []; show("quiz"); render();
+  });
+  $("backBtn").addEventListener("click", function(){ if(idx>0){ idx--; render(); } });
+  $("againBtn").addEventListener("click", function(){ idx=0; answers=[]; show("intro"); });
+
+  $("emailForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = $("email").value.trim(), msg = $("sendMsg");
+    if(!email){ msg.textContent = "Please enter an email address first."; return; }
+    if(!lastResult){ return; }
+    var r = lastResult;
+    var payload = {
+      access_key: WEB3FORMS_KEY,
+      subject: "Daybreak quiz result: " + r.tier.name + " (" + r.total + "/33)",
+      from_name: "Daybreak quiz",
+      email: email,
+      score: r.total + " of 33",
+      tier: r.tier.name,
+      top_three_areas: r.ranked.slice(0,3).map(function(a){return a.n + " (" + a.s + "/" + AREA_MAX[a.n] + ")"}).join(", "),
+      recommended_fit: r.fithead,
+      business_size: profile.size || "not given",
+      industry: profile.industry || "not given",
+      biggest_frustration: profile.frustration || "not given",
+      botcheck: e.target.botcheck.checked ? "1" : ""
+    };
+    if(WEB3FORMS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY"){
+      msg.textContent = "Preview mode: the email key is not set yet, so nothing was sent.";
+      return;
+    }
+    $("sendBtn").disabled = true; msg.textContent = "Sending...";
+    fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(payload)})
+      .then(function(res){return res.json()})
+      .then(function(j){
+        if(j.success){ msg.textContent = "Thank you. I will be in touch soon."; msg.className = "ok"; }
+        else { msg.textContent = "Something went wrong. Please email brian.rucker@daybreakbusinessworks.com instead."; $("sendBtn").disabled = false; }
+      })
+      .catch(function(){ msg.textContent = "Something went wrong. Please email brian.rucker@daybreakbusinessworks.com instead."; $("sendBtn").disabled = false; });
+  });
+
+  // Expose scoring for testing
+  window.__quizCompute = compute;
+})();
+</script>
+</body>
+</html>
