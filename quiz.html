@@ -162,6 +162,7 @@
       <p class="eyebrow">Your result</p>
       <span class="tier" id="rtier"></span>
       <h1 id="rhead"></h1>
+      <div class="fit" id="recho" style="display:none"></div>
       <p class="score" id="rscore"></p>
       <p id="rbody"></p>
 
@@ -352,6 +353,23 @@
     var r = compute(answers); lastResult = r;
     $("rtier").textContent = r.tier.name;
     $("rhead").textContent = r.tier.head;
+    var MAP = {"Not enough new customers or leads":"Win","Revenue is up and down and hard to predict":"Win","Customers do not come back or refer others":"Keep","I am stuck doing too much myself":"Team","Hiring, training or managing my team":"Team","I cannot clearly see my numbers or pipeline":"See","Follow up and processes slip through the cracks":"Welcome"};
+    var echo = $("recho"); echo.innerHTML = "";
+    if(profile.issue){
+      var h = document.createElement("h3"); h.textContent = "What you told me";
+      var p1 = document.createElement("p"); p1.style.margin = "0";
+      p1.textContent = "Your biggest frustration right now: " + profile.issue.charAt(0).toLowerCase() + profile.issue.slice(1) + ".";
+      echo.appendChild(h); echo.appendChild(p1);
+      if(profile.details){ var p2 = document.createElement("p"); p2.style.margin = "8px 0 0"; p2.textContent = "In your words: " + profile.details; echo.appendChild(p2); }
+      var ar = MAP[profile.issue];
+      if(ar){
+        var p3 = document.createElement("p"); p3.style.margin = "8px 0 0";
+        var inTop = r.ranked.slice(0,3).some(function(x){return x.n===ar});
+        p3.textContent = inTop ? ("That lines up with your results below. " + ar + " is one of your top areas.") : ("Your quiz answers point to other areas first, but " + ar + " is worth a look on our call.");
+        echo.appendChild(p3);
+      }
+      echo.style.display = "block";
+    } else { echo.style.display = "none"; }
     $("rscore").textContent = "Your score: " + r.total + " out of 33. Lower is healthier.";
     $("rbody").textContent = r.tier.body;
     var box = $("rareas"); box.innerHTML = "";
