@@ -335,8 +335,8 @@
     var top = ranked[0].n;
     if(tier===TIERS[0] && ranked[0].pct>=0.75){
       var HOT = {Win:"getting new business", Welcome:"welcoming new customers", Keep:"keeping customers and getting referrals", See:"seeing your numbers", Team:"who owns growth"};
-      tier = {name:"Mostly healthy, one hot spot", head:"You are mostly healthy, with one hot spot.",
-        body:"Most of your business looks solid, but one area stands out: " + HOT[top] + ". It is worth a closer look before it grows into a bigger problem.",
+      tier = {hot:top, name:"Mostly healthy, one hot spot", head:"You are mostly healthy, with one hot spot: " + top + ".",
+        body:"Most of your business looks solid, but one area stands out: " + top + " (" + HOT[top] + "). That is your hot spot, and it is worth a closer look before it grows into a bigger problem.",
         next:"Next step: book a free 30 minute call to talk through that one area."};
       fithead = "Best fit: a small project";
       fit = "A small, focused project on " + HOT[top] + " is likely the right size of help. You do not need a big engagement.";
@@ -357,7 +357,8 @@
     var box = $("rareas"); box.innerHTML = "";
     r.ranked.slice(0,3).forEach(function(a, i){
       var d = document.createElement("div"); d.className = "areabox";
-      var s = document.createElement("strong"); s.textContent = (i+1) + ". " + a.n;
+      var s = document.createElement("strong"); s.textContent = (i+1) + ". " + a.n + (r.tier.hot===a.n ? "  (HOT SPOT)" : "");
+      if(r.tier.hot===a.n){ d.style.borderLeftColor = "#c0262d"; }
       var t = document.createElement("span"); t.textContent = AREA_TEXT[a.n];
       d.appendChild(s); d.appendChild(t); box.appendChild(d);
     });
