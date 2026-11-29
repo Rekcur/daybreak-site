@@ -51,6 +51,10 @@
   textarea{min-height:90px;resize:vertical}
   select{font-family:"Helvetica Neue",Arial,sans-serif;color:#1f2a37 !important;background-color:#fff !important;color-scheme:light}
   select option{color:#1f2a37;background:#fff}
+  select{width:100%;font-size:17px;padding:12px;border:2px solid var(--line);border-radius:10px}
+  .err{display:none;color:#c0262d;font-family:"Helvetica Neue",Arial,sans-serif;font-size:15px;font-weight:700;margin:6px 0 0}
+  .field.bad select{border-color:#c0262d}
+  .field.bad .err{display:block}
   label.q{display:block;font-weight:700;color:var(--deep);margin:0 0 6px;font-size:17px}
   .field{margin:0 0 20px}
   .tier{display:inline-block;background:var(--deep);color:#fff;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;border-radius:8px;padding:6px 14px;font-size:15px;margin:0 0 12px}
@@ -100,21 +104,38 @@
     <!-- Optional opening questions -->
     <div id="about" class="hide">
       <div class="card">
-        <p class="eyebrow">Before we start (all optional)</p>
-        <div class="field">
+        <p class="eyebrow">Before we start</p>
+        <div class="field" id="f-size">
           <label class="q" for="size">About how many people work in your business?</label>
-          <select id="size" style="width:100%;font-size:17px;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fff">
-            <option value="">Skip</option><option>Just me</option><option>2 to 9</option><option>10 to 24</option><option>25 to 50</option><option>More than 50</option>
+          <select id="size">
+            <option value="">Choose one...</option><option>Just me</option><option>2 to 9</option><option>10 to 24</option><option>25 to 50</option><option>More than 50</option>
           </select>
+          <p class="err" id="e-size" role="alert"></p>
         </div>
-        <div class="field">
+        <div class="field" id="f-industry">
           <label class="q" for="industry">Which best describes your business?</label>
-          <select id="industry" style="width:100%;font-size:17px;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fff">
-            <option value="">Skip</option><option>Healthcare or senior care</option><option>Professional services</option><option>Trades or construction</option><option>Retail or hospitality</option><option>Other</option>
+          <select id="industry">
+            <option value="">Choose one...</option><option>Healthcare or senior care</option><option>Professional services</option><option>Trades or construction</option><option>Retail or hospitality</option><option>Other</option>
           </select>
+          <p class="err" id="e-industry" role="alert"></p>
+        </div>
+        <div class="field" id="f-issue">
+          <label class="q" for="issue">What is the biggest frustration in your business right now?</label>
+          <select id="issue">
+            <option value="">Choose one...</option>
+            <option>Not enough new customers or leads</option>
+            <option>Revenue is up and down and hard to predict</option>
+            <option>Customers do not come back or refer others</option>
+            <option>I am stuck doing too much myself</option>
+            <option>Hiring, training or managing my team</option>
+            <option>I cannot clearly see my numbers or pipeline</option>
+            <option>Follow up and processes slip through the cracks</option>
+            <option>Something else</option>
+          </select>
+          <p class="err" id="e-issue" role="alert"></p>
         </div>
         <div class="field">
-          <label class="q" for="frustration">In your own words, what is the biggest frustration right now?</label>
+          <label class="q" for="frustration">Anything you want to add? (optional, 1 to 3 sentences)</label>
           <textarea id="frustration" maxlength="600" placeholder="A sentence or two is plenty."></textarea>
         </div>
         <button class="btn" id="beginBtn" type="button">Continue to the questions</button>
@@ -341,11 +362,24 @@
 
   $("startBtn").addEventListener("click", function(){ show("about"); });
   $("beginBtn").addEventListener("click", function(){
-    profile = {size:$("size").value, industry:$("industry").value, frustration:$("frustration").value.trim()};
+    var ok = true, first = null;
+    [["size","Please choose how many people work in your business to continue."],
+     ["industry","Please choose what best describes your business to continue."],
+     ["issue","Please choose your biggest frustration to continue."]].forEach(function(f){
+      var bad = !$(f[0]).value;
+      $("f-"+f[0]).classList.toggle("bad", bad);
+      $("e-"+f[0]).textContent = bad ? f[1] : "";
+      if(bad){ ok = false; if(!first){ first = f[0]; } }
+    });
+    if(!ok){ $(first).focus(); return; }
+    profile = {size:$("size").value, industry:$("industry").value, issue:$("issue").value, details:$("frustration").value.trim()};
     idx = 0; answers = []; show("quiz"); render();
   });
+  ["size","industry","issue"].forEach(function(id){
+    $(id).addEventListener("change", function(){ if($(id).value){ $("f-"+id).classList.remove("bad"); $("e-"+id).textContent = ""; } });
+  });
   $("backBtn").addEventListener("click", function(){ if(idx>0){ idx--; render(); } });
-  $("againBtn").addEventListener("click", function(){ idx=0; answers=[]; show("intro"); });
+  $("againBtn").addEventListener("click", function(){ idx=0; answers=[]; ["size","industry","issue"].forEach(function(id){$(id).value="";$("f-"+id).classList.remove("bad");$("e-"+id).textContent="";}); $("frustration").value=""; show("intro"); });
 
   $("emailForm").addEventListener("submit", function(e){
     e.preventDefault();
@@ -364,7 +398,8 @@
       recommended_fit: r.fithead,
       business_size: profile.size || "not given",
       industry: profile.industry || "not given",
-      biggest_frustration: profile.frustration || "not given",
+      biggest_frustration: profile.issue || "not given",
+      extra_details: profile.details || "none",
       botcheck: e.target.botcheck.checked ? "1" : ""
     };
     if(WEB3FORMS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY"){
