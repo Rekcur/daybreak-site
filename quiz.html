@@ -333,6 +333,14 @@
     var tier = TIERS.filter(function(t){return total<=t.max})[0];
     var fithead = tier.fithead, fit = tier.fit;
     var top = ranked[0].n;
+    if(tier===TIERS[0] && ranked[0].pct>=0.75){
+      var HOT = {Win:"getting new business", Welcome:"welcoming new customers", Keep:"keeping customers and getting referrals", See:"seeing your numbers", Team:"who owns growth"};
+      tier = {name:"Mostly healthy, one hot spot", head:"You are mostly healthy, with one hot spot.",
+        body:"Most of your business looks solid, but one area stands out: " + HOT[top] + ". It is worth a closer look before it grows into a bigger problem.",
+        next:"Next step: book a free 30 minute call to talk through that one area."};
+      fithead = "Best fit: a small project";
+      fit = "A small, focused project on " + HOT[top] + " is likely the right size of help. You do not need a big engagement.";
+    }
     if(tier===TIERS[1] && top==="See"){ fithead="Best fit: a small project"; fit="Your biggest gap is visibility, so a simple tracker or dashboard is a good first project. A two week Growth Snapshot is the next step up if you want the full picture."; }
     if(tier===TIERS[1] && top==="Team"){ fithead="Best fit: a Team and Hiring Review"; fit="Your biggest gap is who owns growth, so a four week Team and Hiring Review may be the right size of help. A small project or Growth Snapshot is the lighter option."; }
     if(tier===TIERS[2] && (top==="Team" || area.Team>=4)){ fithead="Best fit: a Team and Hiring Review, plus a Growth Snapshot"; fit="Your team and ownership score is high, so a four week Team and Hiring Review is worth a look. A two week Growth Snapshot would show the biggest leaks across the whole path."; }
