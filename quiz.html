@@ -172,6 +172,7 @@
       <div class="fit">
         <h3 id="rfithead"></h3>
         <p id="rfit"></p>
+        <div id="rhelp" style="margin:0 0 12px"></div>
         <p id="rnext"></p>
       </div>
 
@@ -383,6 +384,19 @@
     });
     $("rfithead").textContent = r.fithead;
     $("rfit").textContent = r.fit;
+    var HELP = [
+      ["small project","Small project: one focused fix, such as a tracker, a follow up routine or a simple dashboard. Usually a few hours to a couple of weeks."],
+      ["Growth Snapshot","Growth Snapshot: a two week review of where you lose customers and revenue, ending with a clear 90 day plan you can use with or without me."],
+      ["Team and Hiring Review","Team and Hiring Review: a four week look at who owns sales and growth, your hiring and how your team is doing, with clear recommendations."],
+      ["Fractional BD Lead","Fractional BD Lead: part time senior help running your sales and growth, without a full time salary. It starts with a conversation."]
+    ];
+    var hb = $("rhelp"); hb.innerHTML = "";
+    var txt = r.fithead + " " + r.fit;
+    var hh = HELP.filter(function(x){return txt.indexOf(x[0])>-1});
+    if(hh.length){
+      var t = document.createElement("p"); t.style.cssText = "margin:0 0 4px;font-weight:700"; t.textContent = "What that means:"; hb.appendChild(t);
+      hh.forEach(function(x){ var p = document.createElement("p"); p.style.cssText = "margin:0 0 6px"; p.textContent = x[1]; hb.appendChild(p); });
+    }
     $("rnext").textContent = r.tier.next;
     $("sendMsg").textContent = ""; $("sendMsg").className = "small";
     show("result");
