@@ -359,7 +359,7 @@
     if(profile.issue){
       var h = document.createElement("h3"); h.textContent = "What you told me";
       var p1 = document.createElement("p"); p1.style.margin = "0";
-      p1.textContent = "Your biggest frustration right now: " + profile.issue.charAt(0).toLowerCase() + profile.issue.slice(1) + ".";
+      p1.textContent = "Your biggest frustration right now: " + profile.issue + ".";
       echo.appendChild(h); echo.appendChild(p1);
       if(profile.details){ var p2 = document.createElement("p"); p2.style.margin = "8px 0 0"; p2.textContent = "In your words: " + profile.details; echo.appendChild(p2); }
       var ar = MAP[profile.issue];
@@ -371,8 +371,12 @@
       }
       echo.style.display = "block";
     } else { echo.style.display = "none"; }
-    var health = Math.round((33 - r.total) / 33 * 100);
-    $("rscore").innerHTML = "<strong>Business health: " + health + " out of 100 (" + r.tier.label + ")</strong><br>The math: you have " + r.total + " of 33 possible problem points. Each answer scores 0 (no problem) to 3 (big problem), so fewer points is healthier.";
+    var pct = Math.round(r.total / 33 * 100), health = 100 - pct;
+    $("rscore").innerHTML = "<strong>Business health: " + health + " out of 100 (" + r.tier.label + ")</strong><br><br><strong>How we got that number</strong><br>" +
+      "1. There are 11 questions. Each answer is worth 0 to 3 points. 0 means no problem. 3 means a big problem.<br>" +
+      "2. Your answers added up to " + r.total + " problem points. The most possible is 33.<br>" +
+      "3. " + r.total + " of 33 is " + pct + "%. Your health score is 100 minus that: " + health + " out of 100.<br>" +
+      "Fewer problem points means a healthier business.";
     $("rbody").textContent = r.tier.body;
     var box = $("rareas"); box.innerHTML = "";
     r.ranked.slice(0,3).forEach(function(a, i){
@@ -383,20 +387,39 @@
       d.appendChild(s); d.appendChild(t); box.appendChild(d);
     });
     $("rfithead").textContent = r.fithead;
-    $("rfit").textContent = r.fit;
-    var HELP = [
-      ["small project","Small project: one focused fix, such as a tracker, a follow up routine or a simple dashboard. Usually a few hours to a couple of weeks."],
-      ["Growth Snapshot","Growth Snapshot: a two week review of where you lose customers and revenue, ending with a clear 90 day plan you can use with or without me."],
-      ["Team and Hiring Review","Team and Hiring Review: a four week look at who owns sales and growth, your hiring and how your team is doing, with clear recommendations."],
-      ["Fractional BD Lead","Fractional BD Lead: part time senior help running your sales and growth, without a full time salary. It starts with a conversation."]
+    var SVC = [
+     {k:"not yet", def:"\"Not yet\" means your business does not need outside help right now. Your routines and numbers are doing their job.",
+      how:"Nothing needs to change today. Keep doing what is working, and check back in about six months, or sooner if something changes, like a new hire, a slow quarter or a plan to expand.",
+      why:"That is a good place to be. If anything still feels off, a free call is an easy way to get a second opinion."},
+     {k:"small project", def:"A small project is a focused, fixed-scope fix to one specific part of your business, such as a tracker, a follow up routine or a simple dashboard.",
+      how:"We would pick the one area causing the most pain, and I would build the fix with you and hand it over ready to use. Your day to day barely changes while I work. You answer a few questions and review the result.",
+      why:"You get a quick win without a big commitment, and you see how I work before deciding on anything bigger."},
+     {k:"Growth Snapshot", def:"A Growth Snapshot is a two week diagnostic of how customers find you, join you and stay with you. It ends with a prioritized 90 day plan.",
+      how:"I would talk with you in a couple of short conversations, look at how leads and customers move through your business today, and find where revenue is slipping. Then we walk through the plan together.",
+      why:"You stop guessing. You get a written plan that names the few things worth fixing first, and you can use it with me, with your own team or on your own."},
+     {k:"Team and Hiring Review", def:"A Team and Hiring Review is a four week assessment of who owns sales and growth in your business, how your current team is performing, and whether your hiring approach fits your goals.",
+      how:"I would look at roles, goals and how your sales or growth people spend their time, and at how you hire. You share how things work today, and I give you straight, practical recommendations.",
+      why:"You get an honest outside view of your people and hiring, so you can decide who does what with confidence."},
+     {k:"Fractional BD Lead", def:"A Fractional BD Lead is a part time senior business development leader who owns your sales and growth plan and its execution, without a full time salary.",
+      how:"We would start with a conversation about what is happening and what you need most. Then I would work a set number of hours each week alongside you, running outreach, referral partners and follow up, and reporting on results.",
+      why:"You get senior level growth help at a fraction of the cost of a full time hire, and you are no longer doing it all yourself."}
     ];
+    var lowHead = r.fithead.toLowerCase();
+    var chosen = SVC.filter(function(x){ return lowHead.indexOf(x.k.toLowerCase()) > -1; });
+    if(chosen.length){ $("rfit").textContent = chosen.map(function(x){return x.def}).join(" "); }
     var hb = $("rhelp"); hb.innerHTML = "";
-    var txt = r.fithead + " " + r.fit;
-    var hh = HELP.filter(function(x){return txt.indexOf(x[0])>-1});
-    if(hh.length){
-      var t = document.createElement("p"); t.style.cssText = "margin:0 0 4px;font-weight:700"; t.textContent = "What that means:"; hb.appendChild(t);
-      hh.forEach(function(x){ var p = document.createElement("p"); p.style.cssText = "margin:0 0 6px"; p.textContent = x[1]; hb.appendChild(p); });
-    }
+    if(chosen.length){
+      var t = document.createElement("p"); t.style.cssText = "margin:0 0 6px;font-weight:700"; t.textContent = "What that means:"; hb.appendChild(t);
+      chosen.forEach(function(x){
+        if(chosen.length > 1){ var n = document.createElement("p"); n.style.cssText = "margin:8px 0 2px;font-weight:700"; n.textContent = x.k.charAt(0).toUpperCase() + x.k.slice(1); hb.appendChild(n); }
+        var p1 = document.createElement("p"); p1.style.cssText = "margin:0 0 6px";
+        var b1 = document.createElement("strong"); b1.textContent = x.k === "not yet" ? "What to do now: " : "How it works with your business: ";
+        p1.appendChild(b1); p1.appendChild(document.createTextNode(x.how)); hb.appendChild(p1);
+        var p2 = document.createElement("p"); p2.style.cssText = "margin:0 0 6px";
+        var b2 = document.createElement("strong"); b2.textContent = x.k === "not yet" ? "Why that is good news: " : "Why consider it: ";
+        p2.appendChild(b2); p2.appendChild(document.createTextNode(x.why)); hb.appendChild(p2);
+      });
+    } else { $("rfit").textContent = r.fit; }
     $("rnext").textContent = r.tier.next;
     $("sendMsg").textContent = ""; $("sendMsg").className = "small";
     show("result");
