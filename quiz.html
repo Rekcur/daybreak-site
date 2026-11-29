@@ -277,22 +277,22 @@
   };
 
   var TIERS = [
-    {max:9, name:"In good shape", head:"You are in good shape.",
+    {max:9, name:"In good shape", label:"Healthy", head:"You are in good shape.",
      body:"Your business looks healthy. You have a steady flow of work, you know your numbers, and someone owns growth. Honestly, you probably do not need a consultant right now.",
      fithead:"Best fit: not yet",
      fit:"Keep doing what you are doing. Check back in about six months, or sooner if something changes, like a new hire, a slow quarter or a plan to expand.",
      next:"If anything still feels off, a free 30 minute call is an easy way to get a second opinion."},
-    {max:18, name:"A few leaks", head:"You have a few leaks.",
+    {max:18, name:"A few leaks", label:"Minor fixes needed", head:"You have a few leaks.",
      body:"Nothing is broken, but a few things are costing you time or customers. These are usually fixable without a big commitment.",
      fithead:"Best fit: a small project or a Growth Snapshot",
      fit:"A small project, like a tracker or a follow up routine, or a two week Growth Snapshot is often the right size of help.",
      next:"Next step: book a free 30 minute call to talk through your top three areas."},
-    {max:26, name:"Real bottlenecks", head:"You have real bottlenecks.",
+    {max:26, name:"Real bottlenecks", label:"Needs attention", head:"You have real bottlenecks.",
      body:"Several parts of the path from first call to loyal customer are slowing you down, and it is probably holding back revenue.",
      fithead:"Best fit: a Growth Snapshot",
      fit:"A two week Growth Snapshot would show where the biggest leaks are and give you a 90 day plan.",
      next:"Next step: book a free 30 minute call. I will tell you honestly which level fits."},
-    {max:33, name:"Growth is stalling", head:"Growth is stalling.",
+    {max:33, name:"Growth is stalling", label:"Urgent attention", head:"Growth is stalling.",
      body:"Growth needs an owner and a plan right now, and it is hard to do alone.",
      fithead:"Best fit: a Fractional BD Lead conversation",
      fit:"A part time senior business development lead, without a full time salary, could be the right fit. We would start with a conversation about what is happening and what you need most.",
@@ -336,7 +336,7 @@
     var top = ranked[0].n;
     if(tier===TIERS[0] && ranked[0].pct>=0.75){
       var HOT = {Win:"getting new business", Welcome:"welcoming new customers", Keep:"keeping customers and getting referrals", See:"seeing your numbers", Team:"who owns growth"};
-      tier = {hot:top, name:"Mostly healthy, one hot spot", head:"You are mostly healthy, with one hot spot: " + top + ".",
+      tier = {hot:top, name:"Mostly healthy, one hot spot", label:"Healthy, with a hot spot", head:"You are mostly healthy, with one hot spot: " + top + ".",
         body:"Most of your business looks solid, but one area stands out: " + top + " (" + HOT[top] + "). That is your hot spot, and it is worth a closer look before it grows into a bigger problem.",
         next:"Next step: book a free 30 minute call to talk through that one area."};
       fithead = "Best fit: a small project";
@@ -370,12 +370,13 @@
       }
       echo.style.display = "block";
     } else { echo.style.display = "none"; }
-    $("rscore").textContent = "Your score: " + r.total + " out of 33. Lower is healthier.";
+    var health = Math.round((33 - r.total) / 33 * 100);
+    $("rscore").innerHTML = "<strong>Business health: " + health + " out of 100 (" + r.tier.label + ")</strong><br>The math: you have " + r.total + " of 33 possible problem points. Each answer scores 0 (no problem) to 3 (big problem), so fewer points is healthier.";
     $("rbody").textContent = r.tier.body;
     var box = $("rareas"); box.innerHTML = "";
     r.ranked.slice(0,3).forEach(function(a, i){
       var d = document.createElement("div"); d.className = "areabox";
-      var s = document.createElement("strong"); s.textContent = (i+1) + ". " + a.n + (r.tier.hot===a.n ? "  (HOT SPOT)" : "");
+      var s = document.createElement("strong"); s.textContent = (i+1) + ". " + a.n + " (" + a.s + " of " + AREA_MAX[a.n] + " problem points)" + (r.tier.hot===a.n ? "  HOT SPOT" : "");
       if(r.tier.hot===a.n){ d.style.borderLeftColor = "#c0262d"; }
       var t = document.createElement("span"); t.textContent = AREA_TEXT[a.n];
       d.appendChild(s); d.appendChild(t); box.appendChild(d);
