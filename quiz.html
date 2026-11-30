@@ -395,7 +395,7 @@
     var box = $("rareas"); box.innerHTML = "";
     r.ranked.slice(0,3).forEach(function(a, i){
       var d = document.createElement("div"); d.className = "areabox";
-      var s = document.createElement("strong"); s.textContent = (i+1) + ". " + a.n + " (" + a.s + " of " + AREA_MAX[a.n] + " problem points)" + (r.tier.hot===a.n ? "  HOT SPOT" : "");
+      var s = document.createElement("strong"); s.textContent = (i+1) + ". " + a.n + (r.tier.hot===a.n ? "  HOT SPOT" : "");
       if(r.tier.hot===a.n){ d.style.borderLeftColor = "#c0262d"; }
       var t = document.createElement("span"); t.textContent = AREA_TEXT[a.n];
       d.appendChild(s); d.appendChild(t); box.appendChild(d);
