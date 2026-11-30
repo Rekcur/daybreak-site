@@ -55,6 +55,13 @@
   .err{display:none;color:#c0262d;font-family:"Helvetica Neue",Arial,sans-serif;font-size:15px;font-weight:700;margin:6px 0 0}
   .field.bad select{border-color:#c0262d}
   .field.bad .err{display:block}
+  .infobtn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:8px;border-radius:50%;border:2px solid var(--deep);background:#fff;color:var(--deep);font:700 14px/1 "Helvetica Neue",Arial,sans-serif;cursor:pointer;vertical-align:middle;padding:0}
+  .infobtn:hover,.infobtn:focus{background:var(--deep);color:#fff;outline:none}
+  .modal{position:fixed;inset:0;background:rgba(20,33,61,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .modal.open{display:flex}
+  .modal .box{background:#fff;border-radius:12px;max-width:460px;width:100%;padding:24px 24px 20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+  .modal h3{margin:0 0 10px;font-size:20px;color:var(--deep)}
+  .modal p{margin:0 0 10px;font-size:17px}
   label.q{display:block;font-weight:700;color:var(--deep);margin:0 0 6px;font-size:17px}
   .field{margin:0 0 20px}
   .tier{display:inline-block;background:var(--deep);color:#fff;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;border-radius:8px;padding:6px 14px;font-size:15px;margin:0 0 12px}
@@ -203,6 +210,13 @@
   <div class="wrap">&copy; 2026 Daybreak Business Works &middot; Sonoma, CA &middot; <a href="index.html" style="color:inherit">Back to home</a></div>
 </footer>
 
+<div class="modal" id="scoreModal" role="dialog" aria-modal="true" aria-labelledby="scoreModalTitle">
+  <div class="box">
+    <h3 id="scoreModalTitle">How your score works</h3>
+    <div id="scoreModalBody"></div>
+    <button class="btn" id="scoreClose" type="button">Got it</button>
+  </div>
+</div>
 <script>
 (function(){
   // Web3Forms access key. Replace with your key from web3forms.com (sent to the email you register).
@@ -372,7 +386,11 @@
       echo.style.display = "block";
     } else { echo.style.display = "none"; }
     var pct = Math.round(r.total / 33 * 100), health = 100 - pct;
-    $("rscore").innerHTML = "<strong>Business health: " + health + " out of 100 (" + r.tier.label + ")</strong>";
+    $("rscore").innerHTML = "<strong>Business health: " + health + " out of 100 (" + r.tier.label + ")</strong><button type=\"button\" class=\"infobtn\" id=\"scoreInfo\" aria-label=\"How is this score calculated?\">i</button>";
+    $("scoreModalBody").innerHTML = "<p>Think of it like a checkup. Each of the 11 questions gets 0 to 3 points. 0 means no problem. 3 means a big problem.</p>" +
+      "<p>Your answers added up to <strong>" + r.total + " out of 33</strong> possible problem points. That is " + pct + "% of the most problems possible.</p>" +
+      "<p>Your health score is what is left out of 100: 100 minus " + pct + " is <strong>" + health + "</strong>. A higher score means a healthier business.</p>";
+    $("scoreInfo").addEventListener("click", function(){ $("scoreModal").classList.add("open"); $("scoreClose").focus(); });
     $("rbody").textContent = r.tier.body;
     var box = $("rareas"); box.innerHTML = "";
     r.ranked.slice(0,3).forEach(function(a, i){
@@ -440,6 +458,10 @@
     $(id).addEventListener("change", function(){ if($(id).value){ $("f-"+id).classList.remove("bad"); $("e-"+id).textContent = ""; } });
   });
   $("backBtn").addEventListener("click", function(){ if(idx>0){ idx--; render(); } });
+  function closeScore(){ $("scoreModal").classList.remove("open"); if($("scoreInfo")){ $("scoreInfo").focus(); } }
+  $("scoreClose").addEventListener("click", closeScore);
+  $("scoreModal").addEventListener("click", function(e){ if(e.target === $("scoreModal")){ closeScore(); } });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && $("scoreModal").classList.contains("open")){ closeScore(); } });
   $("againBtn").addEventListener("click", function(){ idx=0; answers=[]; ["size","industry","issue"].forEach(function(id){$(id).value="";$("f-"+id).classList.remove("bad");$("e-"+id).textContent="";}); $("frustration").value=""; show("intro"); });
 
   $("emailForm").addEventListener("submit", function(e){
