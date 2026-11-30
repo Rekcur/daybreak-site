@@ -372,11 +372,7 @@
       echo.style.display = "block";
     } else { echo.style.display = "none"; }
     var pct = Math.round(r.total / 33 * 100), health = 100 - pct;
-    $("rscore").innerHTML = "<strong>Business health: " + health + " out of 100 (" + r.tier.label + ")</strong><br><br><strong>How we got that number</strong><br>" +
-      "1. There are 11 questions. Each answer is worth 0 to 3 points. 0 means no problem. 3 means a big problem.<br>" +
-      "2. Your answers added up to " + r.total + " problem points. The most possible is 33.<br>" +
-      "3. " + r.total + " of 33 is " + pct + "%. Your health score is 100 minus that: " + health + " out of 100.<br>" +
-      "Fewer problem points means a healthier business.";
+    $("rscore").innerHTML = "<strong>Business health: " + health + " out of 100 (" + r.tier.label + ")</strong>";
     $("rbody").textContent = r.tier.body;
     var box = $("rareas"); box.innerHTML = "";
     r.ranked.slice(0,3).forEach(function(a, i){
