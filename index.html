@@ -98,24 +98,28 @@
   .res{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:10px;padding:20px 22px}
   .res strong{font-family:"Helvetica Neue",Arial,sans-serif;color:var(--deep);display:block;margin-bottom:4px}
   .res span{color:var(--muted);font-size:17px}
-  .about{display:grid;grid-template-columns:1.75fr 1fr;gap:36px;align-items:center;margin-top:22px}
-  .bio{display:flex;align-items:center;gap:28px}
-  .bio-text{flex:1;min-width:0}
-  .headshot{flex:none;width:240px;height:300px;object-fit:cover;object-position:center top;border-radius:12px;box-shadow:0 6px 20px rgba(20,33,61,.18)}
+  .about{margin-top:22px}
+  .bio{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:stretch}
+  .bio-text{min-width:0}
+  .headshot{display:block;width:100%;height:100%;min-height:340px;object-fit:cover;object-position:center top;border-radius:12px;box-shadow:0 6px 20px rgba(20,33,61,.18)}
   .bio p{margin:0 0 16px}
   .bio p:first-child{margin-top:0}
   .bio p:last-child{margin-bottom:0}
-  .creds{background:var(--deep);color:#eaf0f6;border-radius:12px;padding:26px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:16px}
-  .creds h3{margin:0 0 12px;color:#fff;font-size:18px}
-  .creds ul{margin:0;padding-left:18px}
-  .creds li{margin-bottom:8px}
+  .creds{margin-top:36px;background:var(--deep);color:#eaf0f6;border-radius:12px;padding:26px 24px 28px;font-family:"Helvetica Neue",Arial,sans-serif}
+  .creds h3{margin:0 0 18px;color:var(--sun);font-size:18px;text-align:center}
+  .ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+  .ladder li{padding:0 16px;border-left:1px solid rgba(234,240,246,.25);text-align:left}
+  .ladder li:first-child{border-left:0;padding-left:0}
+  .ladder li:last-child{padding-right:0}
+  .ladder strong{display:block;color:var(--sky);font-size:15px;line-height:1.3;margin-bottom:6px}
+  .ladder span{display:block;font-size:15px;line-height:1.4}
   .cta{text-align:center;background:var(--deep);color:#eaf0f6}
   .cta h2{color:#fff}
   .cta .eyebrow{color:var(--sun)}
   .cta p{max-width:600px;margin:0 auto 26px;color:#c5d3e0}
   .cta a.mail{color:var(--sky)}
   footer{padding:30px 0;color:var(--muted);font-size:15px;text-align:center}
-  @media (max-width:760px){nav a:not(.navbtn){display:none}.about{grid-template-columns:1fr;align-items:start}.bio{display:block}.headshot{display:block;width:100%;height:auto;aspect-ratio:4/5;margin:0 0 28px;object-position:center top}.btn.alt{margin:12px 0 0}.rung{grid-template-columns:1fr}}
+  @media (max-width:760px){nav a:not(.navbtn){display:none}.bio{display:block}.headshot{display:block;width:100%;height:auto;min-height:0;aspect-ratio:4/5;margin:0 0 28px;object-position:center top}.ladder{grid-template-columns:1fr}.ladder li{padding:14px 0;border-left:0;border-top:1px solid rgba(234,240,246,.25)}.ladder li:first-child{border-top:0;padding-top:0}.ladder li:last-child{padding-bottom:0}.btn.alt{margin:12px 0 0}.rung{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top">
@@ -272,11 +276,12 @@
         </div>
         <div class="creds">
           <h3>At a glance</h3>
-          <ul>
-            <li>25+ years in sales and business development leadership</li>
-            <li>Founded three companies</li>
-            <li>Dale Carnegie certified sales training instructor</li>
-            <li>Based in Sonoma, serving Northern California, and remote nationwide</li>
+          <ul class="ladder">
+            <li><strong>Co-Founder, VP of Sales and Marketing</strong><span>Scaled to 12 labs across two states</span></li>
+            <li><strong>VP of Business Development</strong><span>Built a startup to profitability</span></li>
+            <li><strong>Area VP of Business Development</strong><span>Led 17 reps to 150% of goal</span></li>
+            <li><strong>Regional Business Manager</strong><span>Signed 44 new contracts, 122% of goal</span></li>
+            <li><strong>Director of Business Development</strong><span>Grew census from 670 to 900+</span></li>
           </ul>
         </div>
       </div>
