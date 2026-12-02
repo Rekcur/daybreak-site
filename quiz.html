@@ -402,11 +402,11 @@
      fit:"A small project, like a tracker or a follow up routine, or a Growth Review is often the right size of help.",
      next:"Next step: book a free 30 minute discovery call to talk through your top three areas."},
     {max:31, name:"Real bottlenecks", label:"Needs attention", head:"You have real bottlenecks.",
-     body:"Several parts of the path from first call to loyal customer are slowing you down, and it is probably holding back revenue.",
+     body:"Several parts of the path from first contact to repeat customer are slowing you down, and it is probably holding back revenue.",
      hbody:"Several parts of the path from referral to admission to repeat referral source are slowing you down, and it is probably holding back census.",
      fithead:"Best fit: a Growth Review",
      fit:"A Growth Review would show where the biggest leaks are and give you a written 90 day roadmap.",
-     next:"Next step: book a free 30 minute discovery call. I will tell you honestly which level fits."},
+     next:"Next step: book a free 30 minute discovery call. I will tell you honestly which option fits."},
     {max:39, name:"Growth is stalling", label:"Urgent attention", head:"Growth is stalling.",
      body:"Growth needs an owner and a plan right now, and it is hard to do alone.",
      fithead:"Best fit: a Fractional Business Development or Sales Lead conversation",
@@ -678,7 +678,8 @@
     para($("rtier").textContent, 13, "bold", GOLD, 2);
     para($("rhead").textContent, 24, "bold", NAVY, 8);
     var strong = $("rscore").querySelector("strong");
-    para(strong ? strong.textContent : $("rscore").textContent, 13, "bold", INK, 8);
+    para(strong ? strong.textContent : $("rscore").textContent, 13, "bold", INK, 3);
+    para("How it works: each answer scores 0 to 3 problem points, and yours added up to " + lastResult.total + " of 39. The health score is 100 minus that percentage, so a higher score means a healthier business.", 9.5, "normal", MUTED, 8);
     para($("rbody").textContent, 12, "normal", INK, 10);
 
     // What you told me
@@ -690,17 +691,18 @@
 
     // Top areas
     heading("Your top three areas to look at");
-    Array.prototype.forEach.call($("rareas").children, function(box){
+    Array.prototype.forEach.call($("rareas").children, function(box, bi){
       var st = box.querySelector("strong"), sp = box.querySelector("span");
+      var ra = lastResult.ranked[bi];
       need(60);
-      para(st ? st.textContent : "", 12.5, "bold", NAVY, 2);
+      para((st ? st.textContent : "") + (ra ? "   (" + ra.s + " of " + AREA_MAX[ra.n] + " problem points)" : ""), 12.5, "bold", NAVY, 2);
       para(sp ? sp.textContent : "", 11.5, "normal", INK, 8, 12);
     });
 
     // Best fit
     heading($("rfithead").textContent);
     para($("rfit").textContent, 12, "normal", INK, 8);
-    need(90);
+    need(70);
     Array.prototype.forEach.call($("rhelp").children, function(el){
       var b = el.querySelector("strong");
       if(b && el.childNodes.length > 1){
