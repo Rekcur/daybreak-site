@@ -204,6 +204,8 @@
       <p class="small" style="margin-top:26px">This is a quick self check, not a full review. Your answers are not shared unless you submit your email above, and then only with me.</p>
     </div>
 
+    <p style="text-align:center;margin:36px 0 8px"><a class="btn alt" href="index.html">Back to the Daybreak home page</a></p>
+
   </div>
 </main>
 
@@ -699,7 +701,7 @@
       var st = box.querySelector("strong"), sp = box.querySelector("span");
       var ra = lastResult.ranked[bi];
       need(60);
-      para((st ? st.textContent : "") + (ra ? "   (" + ra.s + " of " + AREA_MAX[ra.n] + " problem points)" : ""), 12.5, "bold", NAVY, 2);
+      para((st ? st.textContent : ""), 12.5, "bold", NAVY, 2);
       para(sp ? sp.textContent : "", 11.5, "normal", INK, 8, 12);
     });
 
