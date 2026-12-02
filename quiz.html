@@ -36,6 +36,8 @@
   .btn.alt{background:transparent;color:var(--deep);border:2px solid var(--deep);padding:12px 24px}
   .btn.alt:hover{background:var(--deep);color:#fff}
   .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  @media(min-width:760px){.actions{flex-wrap:nowrap}.actions .btn,.actions .btn.alt{padding:12px 14px;font-size:14px;white-space:nowrap}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 24px}
   .progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 0 8px}
   .progress div{height:100%;background:var(--sun);width:0;transition:width .25s}
@@ -174,9 +176,11 @@
         <p id="rnext"></p>
       </div>
 
-      <a class="btn" id="bookBtn" href="https://calendly.com/brian-rucker-daybreakbusinessworks/30min">Book a free 30 minute discovery call</a>
-      <button class="btn alt" id="againBtn" type="button" style="margin-left:8px">Retake the quiz</button>
-      <button class="btn alt" id="dlBtn" type="button" style="margin:10px 0 0 8px">Download your results (PDF)</button>
+      <div class="actions">
+        <a class="btn" id="bookBtn" href="https://calendly.com/brian-rucker-daybreakbusinessworks/30min">Book a free 30 minute discovery call</a>
+        <button class="btn alt" id="againBtn" type="button">Retake the quiz</button>
+        <button class="btn alt" id="dlBtn" type="button">Download your results (PDF)</button>
+      </div>
       <p class="small" id="dlMsg" style="margin:8px 0 0"></p>
 
       <div class="emailbox">
