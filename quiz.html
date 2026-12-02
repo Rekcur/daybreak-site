@@ -396,18 +396,18 @@
     {max:21, name:"A few leaks", label:"Costing you growth", head:"You have a few leaks.",
      body:"Nothing is broken, but a few things are costing you time or customers. These are usually fixable without a big commitment.",
      hbody:"Nothing is broken, but a few things are costing you referrals or admissions. These are usually fixable without a big commitment.",
-     fithead:"Best fit: a small project or a Growth Snapshot",
-     fit:"A small project, like a tracker or a follow up routine, or a Growth Snapshot is often the right size of help.",
+     fithead:"Best fit: a small project or a Growth Review",
+     fit:"A small project, like a tracker or a follow up routine, or a Growth Review is often the right size of help.",
      next:"Next step: book a free 30 minute discovery call to talk through your top three areas."},
     {max:31, name:"Real bottlenecks", label:"Needs attention", head:"You have real bottlenecks.",
      body:"Several parts of the path from first call to loyal customer are slowing you down, and it is probably holding back revenue.",
      hbody:"Several parts of the path from referral to admission to repeat referral source are slowing you down, and it is probably holding back census.",
-     fithead:"Best fit: a Growth Snapshot",
-     fit:"A Growth Snapshot would show where the biggest leaks are and give you a written 90 day roadmap.",
+     fithead:"Best fit: a Growth Review",
+     fit:"A Growth Review would show where the biggest leaks are and give you a written 90 day roadmap.",
      next:"Next step: book a free 30 minute discovery call. I will tell you honestly which level fits."},
     {max:39, name:"Growth is stalling", label:"Urgent attention", head:"Growth is stalling.",
      body:"Growth needs an owner and a plan right now, and it is hard to do alone.",
-     fithead:"Best fit: a Fractional BD Lead conversation",
+     fithead:"Best fit: a Fractional Business Development or Sales Lead conversation",
      fit:"A part time senior business development lead, without a full time salary, could be the right fit. We would start with a conversation about what is happening and what you need most.",
      next:"Next step: book a free 30 minute discovery call."}
   ];
@@ -457,9 +457,9 @@
       fithead = "Best fit: a small project";
       fit = "A small, focused project on " + HOT[top] + " is likely the right size of help. You do not need a big engagement.";
     }
-    if(tier===TIERS[1] && top==="See"){ fithead="Best fit: a small project"; fit="Your biggest gap is visibility, so a simple tracker or dashboard is a good first project. A Growth Snapshot is the next step up if you want the full picture."; }
-    if(tier===TIERS[1] && top==="Team"){ fithead="Best fit: a Team and Hiring Review"; fit="Your biggest gap is who owns growth, so a Team and Hiring Review may be the right size of help. A small project or Growth Snapshot is the lighter option."; }
-    if(tier===TIERS[2] && (top==="Team" || area.Team>=4)){ fithead="Best fit: a Team and Hiring Review, plus a Growth Snapshot"; fit="Your team and ownership score is high, so a Team and Hiring Review is worth a look. A Growth Snapshot would show the biggest leaks across the whole path."; }
+    if(tier===TIERS[1] && top==="See"){ fithead="Best fit: a small project"; fit="Your biggest gap is visibility, so a simple tracker or dashboard is a good first project. A Growth Review is the next step up if you want the full picture."; }
+    if(tier===TIERS[1] && top==="Team"){ fithead="Best fit: Team Performance and Hiring"; fit="Your biggest gap is who owns growth, so Team Performance and Hiring may be the right size of help. A small project or Growth Review is the lighter option."; }
+    if(tier===TIERS[2] && (top==="Team" || area.Team>=4)){ fithead="Best fit: Team Performance and Hiring, plus a Growth Review"; fit="Your team and ownership score is high, so Team Performance and Hiring is worth a look. A Growth Review would show the biggest leaks across the whole path."; }
     return {total:total, area:area, ranked:ranked, tier:tier, fithead:fithead, fit:fit};
   }
 
@@ -508,15 +508,15 @@
      {k:"small project", def:"A small project is a focused, fixed-scope fix to one specific part of your business, such as a tracker, a follow up routine or a simple dashboard.",
       how:"We would pick the one area causing the most pain, and I would build the fix with you and hand it over ready to use. Your day to day barely changes while I work. You answer a few questions and review the result.",
       why:"You get a quick win without a big commitment, and you see how I work before deciding on anything bigger."},
-     {k:"Growth Snapshot", def:"A Growth Snapshot is a diagnostic of how customers find you, join you and stay with you. It ends with a prioritized 90 day roadmap.",
-      hdef:"A Growth Snapshot is a diagnostic of how referrals find you, become admissions and turn into repeat referral sources. It ends with a prioritized 90 day roadmap.",
+     {k:"Growth Review", def:"A Growth Review is a deep dive into how customers find you, join you and stay with you. It ends with a prioritized 90 day roadmap.",
+      hdef:"A Growth Review is a deep dive into how referrals find you, become admissions and turn into repeat referral sources. It ends with a prioritized 90 day roadmap.",
       how:"I would talk with you in a couple of short conversations, look at how leads and customers move through your business today, and find where revenue is slipping. Then we walk through the plan together.",
       hhow:"I would talk with you in a couple of short conversations, look at how referrals move from first contact to admission and beyond, and find where census is slipping. Then we walk through the plan together.",
       why:"You stop guessing. You get a written plan that names the few things worth fixing first, and you can use it with me, with your own team or on your own."},
-     {k:"Team and Hiring Review", def:"A Team and Hiring Review is an assessment of who owns sales and growth in your business, how your current team is performing, and whether your hiring approach fits your goals.",
+     {k:"Team Performance and Hiring", def:"Team Performance and Hiring is an assessment of who owns sales and growth in your business, how your current team is performing, and whether your hiring approach fits your goals.",
       how:"I would look at roles, goals and how your sales or growth people spend their time, and at how you hire. You share how things work today, and I give you straight, practical recommendations.",
       why:"You get an honest outside view of your people and hiring, so you can decide who does what with confidence."},
-     {k:"Fractional BD Lead", def:"A Fractional BD Lead is a part time senior business development leader who owns your sales and growth plan and its execution, without a full time salary.",
+     {k:"Fractional Business Development or Sales Lead", def:"A Fractional Business Development or Sales Lead is a part time senior leader who owns your sales and growth plan and its execution, without a full time salary.",
       how:"We would start with a conversation about what is happening and what you need most. Then I would work a set number of hours each week alongside you, running outreach, referral partners and follow up, and reporting on results.",
       why:"You get senior level growth help at a fraction of the cost of a full time hire, and you are no longer doing it all yourself."}
     ];
