@@ -176,6 +176,8 @@
 
       <a class="btn" id="bookBtn" href="https://calendly.com/brian-rucker-daybreakbusinessworks/30min">Book a free 30 minute discovery call</a>
       <button class="btn alt" id="againBtn" type="button" style="margin-left:8px">Retake the quiz</button>
+      <button class="btn alt" id="dlBtn" type="button" style="margin:10px 0 0 8px">Download your results (PDF)</button>
+      <p class="small" id="dlMsg" style="margin:8px 0 0"></p>
 
       <div class="emailbox">
         <h3 style="margin:0 0 6px;font-family:'Helvetica Neue',Arial,sans-serif;color:var(--deep)">Want me to follow up personally? (optional)</h3>
@@ -622,6 +624,119 @@
         else { msg.textContent = "Something went wrong. Please email brian.rucker@daybreakbusinessworks.com instead."; $("sendBtn").disabled = false; }
       })
       .catch(function(){ msg.textContent = "Something went wrong. Please email brian.rucker@daybreakbusinessworks.com instead."; $("sendBtn").disabled = false; });
+  });
+
+
+  // ---- Download results as a PDF (jsPDF is loaded only when the button is used) ----
+  function loadPdfLib(cb, fail){
+    if(window.jspdf && window.jspdf.jsPDF){ cb(); return; }
+    var sc = document.createElement("script"); sc.src = "jspdf.umd.min.js";
+    sc.onload = cb; sc.onerror = fail; document.head.appendChild(sc);
+  }
+  function pdfClean(t){
+    return String(t == null ? "" : t).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/ /g," ").replace(/[^\x20-\x7EÀ-ÿ\n]/g,"");
+  }
+  function buildPdf(logoImg){
+    var jsPDF = window.jspdf.jsPDF;
+    var doc = new jsPDF({unit:"pt", format:"letter"});
+    var W = 612, H = 792, M = 54, CW = W - 2*M, y = 0;
+    var NAVY = [20,33,61], GOLD = [138,98,8], INK = [31,42,55], MUTED = [91,102,117];
+    function color(c){ doc.setTextColor(c[0],c[1],c[2]); }
+    function footer(){
+      var n = doc.getNumberOfPages();
+      for(var i=1;i<=n;i++){
+        doc.setPage(i); doc.setFont("helvetica","normal"); doc.setFontSize(9); color(MUTED);
+        doc.text("Daybreak Business Works  |  daybreakbusinessworks.com", M, H-30);
+        doc.text("Page " + i + " of " + n, W-M, H-30, {align:"right"});
+      }
+    }
+    function need(h){ if(y + h > H - 56){ doc.addPage(); y = M; } }
+    function para(text, size, style, col, after, indent){
+      text = pdfClean(text); if(!text) return;
+      doc.setFont("helvetica", style); doc.setFontSize(size); color(col);
+      var x = M + (indent||0);
+      var lines = doc.splitTextToSize(text, CW - (indent||0));
+      var lh = size * 1.4;
+      for(var i=0;i<lines.length;i++){ need(lh); doc.text(lines[i], x, y + size); y += lh; }
+      y += (after == null ? 8 : after);
+    }
+    function heading(text){ need(40); y += 8; para(text, 15, "bold", NAVY, 6); }
+
+    // Header
+    var lw = 170, lh2 = lw * 480 / 2016;
+    if(logoImg){ doc.addImage(logoImg, "PNG", M, 40, lw, lh2); }
+    doc.setFont("helvetica","normal"); doc.setFontSize(10); color(MUTED);
+    var today = new Date().toLocaleDateString("en-US", {year:"numeric", month:"long", day:"numeric"});
+    doc.text(pdfClean(today), W-M, 52, {align:"right"});
+    var first = ($("fullname").value || "").trim().split(/\s+/)[0];
+    if(first){ doc.text("Prepared for " + pdfClean(first), W-M, 66, {align:"right"}); }
+    doc.setFillColor(240,180,41); doc.rect(M, 40 + lh2 + 12, CW, 3, "F");
+    y = 40 + lh2 + 32;
+
+    // Result
+    para("YOUR RESULT", 10, "bold", GOLD, 4);
+    para($("rtier").textContent, 13, "bold", GOLD, 2);
+    para($("rhead").textContent, 24, "bold", NAVY, 8);
+    var strong = $("rscore").querySelector("strong");
+    para(strong ? strong.textContent : $("rscore").textContent, 13, "bold", INK, 8);
+    para($("rbody").textContent, 12, "normal", INK, 10);
+
+    // What you told me
+    var echo = $("recho");
+    if(echo.style.display !== "none" && echo.children.length){
+      heading("What you told me");
+      Array.prototype.forEach.call(echo.children, function(el){ if(el.tagName !== "H3"){ para(el.textContent, 11.5, "normal", INK, 4); } });
+    }
+
+    // Top areas
+    heading("Your top three areas to look at");
+    Array.prototype.forEach.call($("rareas").children, function(box){
+      var st = box.querySelector("strong"), sp = box.querySelector("span");
+      need(60);
+      para(st ? st.textContent : "", 12.5, "bold", NAVY, 2);
+      para(sp ? sp.textContent : "", 11.5, "normal", INK, 8, 12);
+    });
+
+    // Best fit
+    heading($("rfithead").textContent);
+    para($("rfit").textContent, 12, "normal", INK, 8);
+    need(90);
+    Array.prototype.forEach.call($("rhelp").children, function(el){
+      var b = el.querySelector("strong");
+      if(b && el.childNodes.length > 1){
+        para(b.textContent.replace(/:\s*$/,""), 11.5, "bold", NAVY, 1);
+        para(el.textContent.slice(b.textContent.length), 11.5, "normal", INK, 6);
+      } else { para(el.textContent, 11.5, "bold", NAVY, 3); }
+    });
+    para($("rnext").textContent, 12, "bold", INK, 14);
+
+    // Call to action
+    need(130);
+    doc.setFillColor(230,242,251); doc.roundedRect(M, y, CW, 104, 6, 6, "F");
+    var cy = y + 24;
+    doc.setFont("helvetica","bold"); doc.setFontSize(13); color(NAVY);
+    doc.text("Want to talk it through? Book a free 30 minute discovery call.", M+16, cy);
+    doc.setFont("helvetica","normal"); doc.setFontSize(11); color([20,80,160]);
+    doc.textWithLink("calendly.com/brian-rucker-daybreakbusinessworks/30min", M+16, cy+20, {url:"https://calendly.com/brian-rucker-daybreakbusinessworks/30min"});
+    color(INK);
+    doc.text("Brian Rucker, Founder and Chief Problem Solver", M+16, cy+42);
+    doc.text("707-500-0141  |  brian.rucker@daybreakbusinessworks.com", M+16, cy+58);
+    y += 104 + 14;
+    para("This is a quick self check, not a full review. Your answers are not shared unless you submit your email, and then only with Brian.", 9.5, "normal", MUTED, 0);
+    footer();
+    doc.save("Daybreak-Quiz-Results.pdf");
+  }
+  $("dlBtn").addEventListener("click", function(){
+    var btn = $("dlBtn"), msg = $("dlMsg");
+    if(!lastResult){ return; }
+    btn.disabled = true; msg.textContent = "Preparing your PDF...";
+    function done(ok){ btn.disabled = false; msg.textContent = ok ? "" : "Sorry, the download did not work. Please try again, or email me and I will send your results."; }
+    loadPdfLib(function(){
+      var img = new Image();
+      img.onload = function(){ try{ buildPdf(img); done(true); }catch(e){ done(false); } };
+      img.onerror = function(){ try{ buildPdf(null); done(true); }catch(e){ done(false); } };
+      img.src = "daybreak-logo-print.png";
+    }, function(){ done(false); });
   });
 
   // Expose scoring for testing
