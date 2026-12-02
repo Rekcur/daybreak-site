@@ -183,6 +183,10 @@
         <form id="emailForm">
           <input type="checkbox" name="botcheck" class="hide" tabindex="-1" autocomplete="off">
           <div class="field" style="margin-bottom:12px">
+            <label class="q" for="fullname" style="font-weight:400">Your name (first name is fine)</label>
+            <input type="text" id="fullname" name="name" placeholder="Jane" autocomplete="name" maxlength="80" style="width:100%;font-family:Georgia,serif;font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)">
+          </div>
+          <div class="field" style="margin-bottom:12px">
             <label class="q" for="email" style="font-weight:400">Email address</label>
             <input type="email" id="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email">
           </div>
@@ -583,14 +587,16 @@
 
   $("emailForm").addEventListener("submit", function(e){
     e.preventDefault();
-    var email = $("email").value.trim(), msg = $("sendMsg");
+    var email = $("email").value.trim(), fname = $("fullname").value.trim(), msg = $("sendMsg");
+    if(!fname){ msg.textContent = "Please add your name so I can write back personally."; $("fullname").focus(); return; }
     if(!email){ msg.textContent = "Please enter an email address first."; return; }
     if(!lastResult){ return; }
     var r = lastResult;
     var payload = {
       access_key: WEB3FORMS_KEY,
-      subject: "Daybreak quiz result: " + r.tier.name + " (" + r.total + "/39)",
+      subject: "Daybreak quiz result from " + fname + ": " + r.tier.name + " (" + r.total + "/39)",
       from_name: "Daybreak quiz",
+      name: fname,
       email: email,
       score: r.total + " of 39",
       tier: r.tier.name,
