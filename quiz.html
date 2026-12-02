@@ -397,13 +397,13 @@
      body:"Nothing is broken, but a few things are costing you time or customers. These are usually fixable without a big commitment.",
      hbody:"Nothing is broken, but a few things are costing you referrals or admissions. These are usually fixable without a big commitment.",
      fithead:"Best fit: a small project or a Growth Snapshot",
-     fit:"A small project, like a tracker or a follow up routine, or a two week Growth Snapshot is often the right size of help.",
+     fit:"A small project, like a tracker or a follow up routine, or a Growth Snapshot is often the right size of help.",
      next:"Next step: book a free 30 minute discovery call to talk through your top three areas."},
     {max:31, name:"Real bottlenecks", label:"Needs attention", head:"You have real bottlenecks.",
      body:"Several parts of the path from first call to loyal customer are slowing you down, and it is probably holding back revenue.",
      hbody:"Several parts of the path from referral to admission to repeat referral source are slowing you down, and it is probably holding back census.",
      fithead:"Best fit: a Growth Snapshot",
-     fit:"A two week Growth Snapshot would show where the biggest leaks are and give you a written 90 day roadmap.",
+     fit:"A Growth Snapshot would show where the biggest leaks are and give you a written 90 day roadmap.",
      next:"Next step: book a free 30 minute discovery call. I will tell you honestly which level fits."},
     {max:39, name:"Growth is stalling", label:"Urgent attention", head:"Growth is stalling.",
      body:"Growth needs an owner and a plan right now, and it is hard to do alone.",
@@ -457,9 +457,9 @@
       fithead = "Best fit: a small project";
       fit = "A small, focused project on " + HOT[top] + " is likely the right size of help. You do not need a big engagement.";
     }
-    if(tier===TIERS[1] && top==="See"){ fithead="Best fit: a small project"; fit="Your biggest gap is visibility, so a simple tracker or dashboard is a good first project. A two week Growth Snapshot is the next step up if you want the full picture."; }
-    if(tier===TIERS[1] && top==="Team"){ fithead="Best fit: a Team and Hiring Review"; fit="Your biggest gap is who owns growth, so a four week Team and Hiring Review may be the right size of help. A small project or Growth Snapshot is the lighter option."; }
-    if(tier===TIERS[2] && (top==="Team" || area.Team>=4)){ fithead="Best fit: a Team and Hiring Review, plus a Growth Snapshot"; fit="Your team and ownership score is high, so a four week Team and Hiring Review is worth a look. A two week Growth Snapshot would show the biggest leaks across the whole path."; }
+    if(tier===TIERS[1] && top==="See"){ fithead="Best fit: a small project"; fit="Your biggest gap is visibility, so a simple tracker or dashboard is a good first project. A Growth Snapshot is the next step up if you want the full picture."; }
+    if(tier===TIERS[1] && top==="Team"){ fithead="Best fit: a Team and Hiring Review"; fit="Your biggest gap is who owns growth, so a Team and Hiring Review may be the right size of help. A small project or Growth Snapshot is the lighter option."; }
+    if(tier===TIERS[2] && (top==="Team" || area.Team>=4)){ fithead="Best fit: a Team and Hiring Review, plus a Growth Snapshot"; fit="Your team and ownership score is high, so a Team and Hiring Review is worth a look. A Growth Snapshot would show the biggest leaks across the whole path."; }
     return {total:total, area:area, ranked:ranked, tier:tier, fithead:fithead, fit:fit};
   }
 
@@ -508,12 +508,12 @@
      {k:"small project", def:"A small project is a focused, fixed-scope fix to one specific part of your business, such as a tracker, a follow up routine or a simple dashboard.",
       how:"We would pick the one area causing the most pain, and I would build the fix with you and hand it over ready to use. Your day to day barely changes while I work. You answer a few questions and review the result.",
       why:"You get a quick win without a big commitment, and you see how I work before deciding on anything bigger."},
-     {k:"Growth Snapshot", def:"A Growth Snapshot is a two week diagnostic of how customers find you, join you and stay with you. It ends with a prioritized 90 day roadmap.",
-      hdef:"A Growth Snapshot is a two week diagnostic of how referrals find you, become admissions and turn into repeat referral sources. It ends with a prioritized 90 day roadmap.",
+     {k:"Growth Snapshot", def:"A Growth Snapshot is a diagnostic of how customers find you, join you and stay with you. It ends with a prioritized 90 day roadmap.",
+      hdef:"A Growth Snapshot is a diagnostic of how referrals find you, become admissions and turn into repeat referral sources. It ends with a prioritized 90 day roadmap.",
       how:"I would talk with you in a couple of short conversations, look at how leads and customers move through your business today, and find where revenue is slipping. Then we walk through the plan together.",
       hhow:"I would talk with you in a couple of short conversations, look at how referrals move from first contact to admission and beyond, and find where census is slipping. Then we walk through the plan together.",
       why:"You stop guessing. You get a written plan that names the few things worth fixing first, and you can use it with me, with your own team or on your own."},
-     {k:"Team and Hiring Review", def:"A Team and Hiring Review is a four week assessment of who owns sales and growth in your business, how your current team is performing, and whether your hiring approach fits your goals.",
+     {k:"Team and Hiring Review", def:"A Team and Hiring Review is an assessment of who owns sales and growth in your business, how your current team is performing, and whether your hiring approach fits your goals.",
       how:"I would look at roles, goals and how your sales or growth people spend their time, and at how you hire. You share how things work today, and I give you straight, practical recommendations.",
       why:"You get an honest outside view of your people and hiring, so you can decide who does what with confidence."},
      {k:"Fractional BD Lead", def:"A Fractional BD Lead is a part time senior business development leader who owns your sales and growth plan and its execution, without a full time salary.",
