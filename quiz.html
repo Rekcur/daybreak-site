@@ -592,11 +592,13 @@
     if(!email){ msg.textContent = "Please enter an email address first."; return; }
     if(!lastResult){ return; }
     var r = lastResult;
+    var firstName = fname.split(/\s+/)[0];
     var payload = {
       access_key: WEB3FORMS_KEY,
       subject: "Daybreak quiz result from " + fname + ": " + r.tier.name + " (" + r.total + "/39)",
       from_name: "Daybreak quiz",
       name: fname,
+      first_name: firstName,
       email: email,
       score: r.total + " of 39",
       tier: r.tier.name,
@@ -616,7 +618,7 @@
     fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(payload)})
       .then(function(res){return res.json()})
       .then(function(j){
-        if(j.success){ msg.textContent = "Thank you, " + fname + ", for taking the quiz and for your interest in Daybreak Business Works. I will review your answers myself and be in touch soon with my personal analysis of your results. If you have questions in the meantime, email me at brian.rucker@daybreakbusinessworks.com or call 707-500-0141."; msg.className = "ok"; }
+        if(j.success){ msg.textContent = "Thank you, " + firstName + ", for taking the quiz and for your interest in Daybreak Business Works. I will review your answers myself and be in touch soon with my personal analysis of your results. If you have questions in the meantime, email me at brian.rucker@daybreakbusinessworks.com or call 707-500-0141."; msg.className = "ok"; }
         else { msg.textContent = "Something went wrong. Please email brian.rucker@daybreakbusinessworks.com instead."; $("sendBtn").disabled = false; }
       })
       .catch(function(){ msg.textContent = "Something went wrong. Please email brian.rucker@daybreakbusinessworks.com instead."; $("sendBtn").disabled = false; });
