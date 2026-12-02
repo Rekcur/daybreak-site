@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do You Really Need a Consultant? Free Quiz | Daybreak Business Works</title>
+<meta name="description" content="A free 3 to 4 minute quiz for small business owners. Find out whether you need a consultant, fractional help, or not yet. Honest answer, instant results.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.daybreakbusinessworks.com/quiz.html">
+<meta name="theme-color" content="#14213D">
+<meta name="color-scheme" content="light">
+<style>
+  :root{
+    --ink:#1f2a37; --muted:#5b6675; --sand:#faf6ef; --card:#ffffff;
+    --sun:#F0B429; --sun-dark:#8a6208; --deep:#14213D; --sky:#8CC4EA; --mist:#e6f2fb; --line:#e3ddd0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--sand);line-height:1.6;font-size:18px}
+  h1,h2,h3,.btn,nav,.eyebrow,.tag,button,label,.opt{font-family:"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  header{padding:14px 0;background:var(--deep)}
+  header .wrap{max-width:1000px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 24px}
+  .brand{display:block;line-height:0}
+  .brand img{height:50px;width:auto}
+  nav{display:flex;align-items:center;gap:22px}
+  nav a{color:#c5d3e0;text-decoration:none;font-size:15px}
+  nav a:hover{color:var(--sun)}
+  nav a.navbtn{background:var(--sun);color:var(--deep);font-weight:700;padding:9px 16px;border-radius:7px}
+  main{padding:40px 0 64px;min-height:70vh}
+  .eyebrow{color:var(--sun-dark);text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:700;margin:0 0 12px}
+  h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 16px;color:var(--deep)}
+  h2{font-size:26px;color:var(--deep);margin:0 0 14px;line-height:1.25}
+  .lead{font-size:19px;color:var(--muted);margin:0 0 26px}
+  .btn,button.btn{display:inline-block;background:var(--sun);color:var(--deep);text-decoration:none;font-weight:700;padding:14px 26px;border-radius:8px;font-size:16px;border:0;cursor:pointer}
+  .btn:hover{background:#d99a12}
+  .btn.alt{background:transparent;color:var(--deep);border:2px solid var(--deep);padding:12px 24px}
+  .btn.alt:hover{background:var(--deep);color:#fff}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 24px}
+  .progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 0 8px}
+  .progress div{height:100%;background:var(--sun);width:0;transition:width .25s}
+  .count{font-family:"Helvetica Neue",Arial,sans-serif;font-size:14px;color:var(--muted);margin:0 0 18px}
+  .area{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sun-dark);margin:0 0 6px}
+  .opts{display:grid;gap:10px;margin:18px 0 0}
+  .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:14px 16px;font-size:17px;color:var(--ink);cursor:pointer;line-height:1.4}
+  .opt:hover,.opt:focus{border-color:var(--sky);background:var(--mist);outline:none}
+  .opt.sel{border-color:var(--deep);background:var(--mist)}
+  .nav2{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+  .linkbtn{background:none;border:0;color:var(--muted);font-size:15px;cursor:pointer;text-decoration:underline;padding:6px 0}
+  textarea,input[type=email]{width:100%;font-family:Georgia,serif;font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  textarea{min-height:90px;resize:vertical}
+  select{font-family:"Helvetica Neue",Arial,sans-serif;color:#1f2a37 !important;background-color:#fff !important;color-scheme:light}
+  select option{color:#1f2a37;background:#fff}
+  select{width:100%;font-size:17px;padding:12px;border:2px solid var(--line);border-radius:10px}
+  .err{display:none;color:#c0262d;font-family:"Helvetica Neue",Arial,sans-serif;font-size:15px;font-weight:700;margin:6px 0 0}
+  .field.bad select{border-color:#c0262d}
+  .field.bad .err{display:block}
+  .infobtn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:8px;border-radius:50%;border:2px solid var(--deep);background:#fff;color:var(--deep);font:700 14px/1 "Helvetica Neue",Arial,sans-serif;cursor:pointer;vertical-align:middle;padding:0}
+  .infobtn:hover,.infobtn:focus{background:var(--deep);color:#fff;outline:none}
+  .modal{position:fixed;inset:0;background:rgba(20,33,61,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .modal.open{display:flex}
+  .modal .box{background:#fff;border-radius:12px;max-width:460px;width:100%;padding:24px 24px 20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+  .modal h3{margin:0 0 10px;font-size:20px;color:var(--deep)}
+  .modal p{margin:0 0 10px;font-size:17px}
+  label.q{display:block;font-weight:700;color:var(--deep);margin:0 0 6px;font-size:17px}
+  .field{margin:0 0 20px}
+  .tier{display:inline-block;background:var(--deep);color:#fff;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;border-radius:8px;padding:6px 14px;font-size:15px;margin:0 0 12px}
+  .score{font-family:"Helvetica Neue",Arial,sans-serif;font-size:15px;color:var(--muted);margin:0 0 14px}
+  .areas{display:grid;gap:12px;margin:14px 0 22px}
+  .areabox{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:10px;padding:14px 18px}
+  .areabox strong{font-family:"Helvetica Neue",Arial,sans-serif;color:var(--deep);display:block;margin-bottom:2px}
+  .areabox span{color:var(--muted);font-size:17px}
+  .fit{background:var(--mist);border-radius:12px;padding:20px 22px;margin:0 0 22px}
+  .fit h3{margin:0 0 6px;font-size:18px;color:var(--deep)}
+  .fit p{margin:0 0 8px}
+  .fit p:last-child{margin:0}
+  .emailbox{border-top:1px solid var(--line);margin-top:26px;padding-top:22px}
+  .small{font-size:15px;color:var(--muted)}
+  .hide{display:none}
+  .ok{color:#256b3a;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700}
+  footer{padding:26px 0;color:var(--muted);font-size:15px;text-align:center}
+  @media (max-width:640px){nav a:not(.navbtn){display:none}.card{padding:20px 16px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="daybreak-logo.svg" alt="Daybreak Business Works" width="248" height="50"></a>
+    <nav>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#results">Results</a>
+      <a href="index.html#about">About</a>
+      <a class="navbtn" href="https://calendly.com/brian-rucker-daybreakbusinessworks/30min">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- Intro -->
+    <div id="intro">
+      <p class="eyebrow">A quick self check</p>
+      <h1>Do you really need a consultant?</h1>
+      <p class="lead">Thirteen short questions, about 4 minutes. You get your result right away, with your top three problem areas and an honest answer on what kind of help fits. If the answer is "not yet," I will tell you that.</p>
+      <button class="btn" id="startBtn" type="button">Start the quiz</button>
+      <p class="small" style="margin-top:14px">No sign up needed. Your answers stay in your browser unless you choose to send them.</p>
+    </div>
+
+    <!-- Optional opening questions -->
+    <div id="about" class="hide">
+      <div class="card">
+        <p class="eyebrow">Before we start</p>
+        <div class="field" id="f-size">
+          <label class="q" for="size">About how many people work in your business?</label>
+          <select id="size">
+            <option value="">Choose one...</option><option>Just me</option><option>2 to 9</option><option>10 to 24</option><option>25 to 50</option><option>More than 50</option>
+          </select>
+          <p class="err" id="e-size" role="alert"></p>
+        </div>
+        <div class="field" id="f-industry">
+          <label class="q" for="industry">Which best describes your business?</label>
+          <select id="industry">
+            <option value="">Choose one...</option><option>Healthcare or senior care</option><option>Professional services</option><option>Trades or construction</option><option>Retail or hospitality</option><option>Other</option>
+          </select>
+          <p class="err" id="e-industry" role="alert"></p>
+        </div>
+        <div class="field" id="f-issue">
+          <label class="q" id="hurdleLabel">Which three areas are holding your business back the most right now? <span style="font-weight:400">(optional)</span></label>
+          <p class="small" style="margin:0 0 10px">Tap up to three, in order of importance. Tap again to remove.</p>
+          <div class="opts" id="hurdles" style="margin:0"></div>
+          <p class="err" id="e-issue" role="alert"></p>
+        </div>
+        <div class="field">
+          <label class="q" for="frustration">Something else, or anything you want to add? (optional, 1 to 3 sentences)</label>
+          <textarea id="frustration" maxlength="600" placeholder="Optional. Add 1 to 3 sentences."></textarea>
+        </div>
+        <button class="btn" id="beginBtn" type="button">Continue to the questions</button>
+      </div>
+    </div>
+
+    <!-- Questions -->
+    <div id="quiz" class="hide" aria-live="polite">
+      <div class="progress"><div id="bar"></div></div>
+      <p class="count" id="count"></p>
+      <div class="card">
+        <p class="area" id="qarea"></p>
+        <h2 id="qtext"></h2>
+        <div class="opts" id="opts"></div>
+        <div class="nav2">
+          <button class="linkbtn" id="backBtn" type="button">Back</button>
+          <span class="small">Pick the closest fit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="result" class="hide" aria-live="polite">
+      <p class="eyebrow">Your result</p>
+      <span class="tier" id="rtier"></span>
+      <h1 id="rhead"></h1>
+      <div class="fit" id="recho" style="display:none"></div>
+      <p class="score" id="rscore"></p>
+      <p id="rbody"></p>
+
+      <h2>Your top three areas to look at</h2>
+      <div class="areas" id="rareas"></div>
+
+      <div class="fit">
+        <h3 id="rfithead"></h3>
+        <p id="rfit"></p>
+        <div id="rhelp" style="margin:0 0 12px"></div>
+        <p id="rnext"></p>
+      </div>
+
+      <a class="btn" id="bookBtn" href="https://calendly.com/brian-rucker-daybreakbusinessworks/30min">Book a free 30 minute discovery call</a>
+      <button class="btn alt" id="againBtn" type="button" style="margin-left:8px">Retake the quiz</button>
+
+      <div class="emailbox">
+        <h3 style="margin:0 0 6px;font-family:'Helvetica Neue',Arial,sans-serif;color:var(--deep)">Want me to follow up personally? (optional)</h3>
+        <p class="small" style="margin:0 0 12px">Leave your email and I will send you a short note about your results. No newsletter, no mailing list, and I will not share your address.</p>
+        <form id="emailForm">
+          <input type="checkbox" name="botcheck" class="hide" tabindex="-1" autocomplete="off">
+          <div class="field" style="margin-bottom:12px">
+            <label class="q" for="email" style="font-weight:400">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email">
+          </div>
+          <button class="btn" type="submit" id="sendBtn">Send me a note</button>
+          <p class="small" id="sendMsg" style="margin-top:10px"></p>
+        </form>
+      </div>
+
+      <p class="small" style="margin-top:26px">This is a quick self check, not a full review. Your answers are not shared unless you submit your email above, and then only with me.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Daybreak Business Works &middot; Sonoma, CA &middot; <a href="index.html" style="color:inherit">Back to home</a></div>
+</footer>
+
+<div class="modal" id="scoreModal" role="dialog" aria-modal="true" aria-labelledby="scoreModalTitle">
+  <div class="box">
+    <h3 id="scoreModalTitle">How your score works</h3>
+    <div id="scoreModalBody"></div>
+    <button class="btn" id="scoreClose" type="button">Got it</button>
+  </div>
+</div>
+<script>
+(function(){
+  // Web3Forms access key. Replace with your key from web3forms.com (sent to the email you register).
+  var WEB3FORMS_KEY = "52d1a8dd-514a-4f68-9ef5-2fcabafbb163";
+
+  var AREAS = ["Win","Welcome","Keep","See","Team"];
+  var AREA_MAX = {Win:9, Welcome:12, Keep:6, See:6, Team:6};
+  var LABEL = {Win:"Capture", Welcome:"Connect", Keep:"Compound", See:"Clarify", Team:"Team"};
+
+  var QUESTIONS = [
+    {a:"Win", q:"How steady is new business from month to month?", o:[
+      "Very steady. I can count on it and plan around it.",
+      "Mostly steady, with an occasional slow month.",
+      "It swings up and down, and I cannot predict it.",
+      "It has been shrinking or has stalled."]},
+    {a:"Win", q:"How well do you know where your best customers come from?", o:[
+      "I track it and know exactly what works.",
+      "I know the main sources, but I do not track them.",
+      "I have a guess, but I am not sure it is right.",
+      "I have no idea. They just show up."]},
+    {a:"Win", q:"When a possible customer contacts your business, how quickly do they hear back?", o:[
+      "The same day, every time.",
+      "Within a day or two.",
+      "It varies, depending on how busy I am.",
+      "Some inquiries slip through and never get an answer."]},
+    {a:"Welcome", q:"When a new customer says yes, how smooth is getting them started?", o:[
+      "There is a clear, written process, and I follow it every time.",
+      "I have a loose routine that works most of the time.",
+      "It changes depending on the customer or who handles it.",
+      "I scramble each time."]},
+    {a:"Welcome", q:"Of the people who reach out to you, how many become customers?", o:[
+      "Most of them, and I track it.",
+      "Most of them, but I do not track it.",
+      "Fewer than I would like.",
+      "I am not sure, and I think I lose a lot of them."]},
+    {a:"Welcome", q:"When someone reaches out but does not buy, do you know why?", o:[
+      "I track the reasons and use them to improve.",
+      "I know the common reasons, but I do not track them.",
+      "Only when someone happens to tell me.",
+      "No. They just disappear."]},
+    {a:"Welcome", q:"Once someone says yes, how long does it take to get them started?", o:[
+      "Within a day or two, and I track it.",
+      "Usually within a week.",
+      "It varies a lot, and delays cost me customers.",
+      "Often too long, and some go elsewhere."]},
+    {a:"Keep", q:"How often do your customers come back or refer someone to you?", o:[
+      "Often. Repeat business and referrals are a big part of my growth.",
+      "Fairly often.",
+      "Sometimes, but it is not something I plan for.",
+      "Rarely, and I am not sure why."]},
+    {a:"Keep", q:"After a sale, how consistently do you check in with customers?", o:[
+      "I check in on a set schedule.",
+      "I try to, when things are calm.",
+      "Only when there is a problem.",
+      "Once a customer signs, I mostly move on."]},
+    {a:"See", q:"How easy is it to see your upcoming sales and key numbers in one place?", o:[
+      "Very easy. I have a dashboard or tracker I trust.",
+      "A spreadsheet that is mostly up to date.",
+      "It is mostly in my head or scattered across files.",
+      "I do not track it."]},
+    {a:"See", q:"How confident are you in next quarter's revenue?", o:[
+      "Very confident. I have a forecast I believe.",
+      "Fairly confident, based on what I have lined up.",
+      "Not very. It is mostly a guess.",
+      "I have no idea what to expect."]},
+    {a:"Team", q:"Is whoever handles sales or business development hitting their goals?", o:[
+      "Yes, consistently.",
+      "Mostly.",
+      "I am not sure, because the goals are not clear.",
+      "No, or nobody really owns it."]},
+    {a:"Team", q:"Who is responsible for bringing in new business today?", o:[
+      "A dedicated person or team with a clear plan.",
+      "Me, with a capable team supporting me.",
+      "Me, squeezed in around everything else.",
+      "Nobody. It happens when it happens."]}
+  ];
+
+  var HC_QUESTIONS = [
+    {q:"How steady is your census or referral volume from month to month?", o:[
+      "Very steady. I can count on it and plan around it.",
+      "Mostly steady, with an occasional slow month.",
+      "It swings up and down, and I cannot predict it.",
+      "It has been shrinking or has stalled."]},
+    {q:"How well do you know which referral sources actually drive your admissions?", o:[
+      "I track it monthly and know exactly which sources work.",
+      "I know the main sources, but I do not track them.",
+      "I have a guess, but I am not sure it is right.",
+      "I have no idea. Referrals just show up."]},
+    {q:"When a new referral comes in, how quickly does someone respond?", o:[
+      "Within the hour, every time.",
+      "The same day.",
+      "Next day or later, depending on how busy we are.",
+      "Some referrals slip through and never get a response."]},
+    {q:"Between the referral and the start of care, how smooth is the process?", o:[
+      "There is a clear, written process, and we follow it every time.",
+      "We have a loose routine that works most of the time.",
+      "It changes depending on who handles it.",
+      "We scramble each time."]},
+    {q:"Of the referrals you receive, how many convert to admissions?", o:[
+      "Most of them, and we track it.",
+      "Most of them, but we do not track it.",
+      "Fewer than we would like.",
+      "I am not sure, and I think we lose a lot of them."]},
+    {q:"When a referral does not convert to an admission, do you know why?", o:[
+      "We track the reason every time (payer, capacity, family declined, not eligible) and act on it.",
+      "We know the common reasons, but we do not track them.",
+      "Only when someone tells us.",
+      "No. They just drop off."]},
+    {q:"How quickly do you convert a referral into a first visit?", o:[
+      "Within 24 to 48 hours, and we track it.",
+      "Usually within a few days.",
+      "It varies a lot, and delays cost us admissions.",
+      "Often too long, and families go elsewhere."]},
+    {q:"How often do your referral sources send you repeat business?", o:[
+      "Often. Repeat referrals are a big part of our growth.",
+      "Fairly often.",
+      "Sometimes, but it is not something we plan for.",
+      "Rarely, and I am not sure why."]},
+    {q:"After admission, how consistently do you update referral sources and families?", o:[
+      "We update them on a set schedule.",
+      "We try to, when things are calm.",
+      "Only when there is a problem.",
+      "Once someone is admitted, we mostly move on."]},
+    {q:"How easy is it to see your referral pipeline and census trends in one place?", o:[
+      "Very easy. I have a dashboard I trust.",
+      "A spreadsheet that is mostly up to date.",
+      "It is mostly in my head or scattered across files.",
+      "I do not track it."]},
+    {q:"How confident are you in next quarter's census?", o:[
+      "Very confident. I have a forecast I believe.",
+      "Fairly confident, based on what I have lined up.",
+      "Not very. It is mostly a guess.",
+      "I have no idea what to expect."]},
+    {q:"Are your liaisons or business development reps hitting their goals?", o:[
+      "Yes, consistently.",
+      "Mostly.",
+      "I am not sure, because the goals are not clear.",
+      "No, or nobody really owns it."]},
+    {q:"Who owns growth in your organization today?", o:[
+      "A dedicated leader or team with a clear plan.",
+      "Me, with a capable team supporting me.",
+      "Me, squeezed in around everything else.",
+      "Nobody. It happens when it happens."]}
+  ];
+
+  var ORDER = [0,1,2,4,5,3,6,7,8,9,10,12,11];
+  QUESTIONS = ORDER.map(function(i){return QUESTIONS[i]});
+  HC_QUESTIONS = ORDER.map(function(i){return HC_QUESTIONS[i]});
+
+  var AREA_TEXT = {
+    Win:"Capturing steady, qualified business. Sales, referral partners and a fast reply are where this one leaks.",
+    Welcome:"Connecting with new customers. Intake and first impressions decide whether inquiries become customers.",
+    Keep:"Compounding growth after the sale. Customers who feel looked after come back and send others your way.",
+    See:"Clarity on your numbers. Without a simple tracker or forecast, it is hard to spot a leak before it costs you.",
+    Team:"Who owns growth. Clear goals and the right person in the seat make everything else easier."
+  };
+
+  var AREA_TEXT_HC = {
+    Win:"Capturing a steady flow of qualified referrals. Referral sources, liaison coverage and a fast response are where this one leaks.",
+    Welcome:"Connecting with new referrals. A fast response and a smooth path to the first visit decide whether referrals convert to admissions.",
+    Keep:"Compounding growth after admission. Referral sources and families who feel informed send more referrals your way.",
+    See:"Clarity on your numbers. Without a simple pipeline tracker or census forecast, it is hard to spot a leak before it costs you.",
+    Team:"Who owns growth. Clear goals for your liaisons and the right leader in the seat make everything else easier."
+  };
+
+  var HURDLES = [
+    {area:"Win", std:"Getting a steady flow of new customers", hc:"Getting a steady flow of referrals and admissions"},
+    {area:"Welcome", std:"Turning inquiries into customers and getting them started", hc:"Turning referrals into admissions and starting care smoothly"},
+    {area:"Keep", std:"Repeat business and referrals after the sale", hc:"Repeat referrals and staying in touch with sources and families"},
+    {area:"See", std:"Seeing my numbers and forecasting with confidence", hc:"Seeing my pipeline and census trends with confidence"},
+    {area:"Team", std:"Hiring, training and who owns growth", hc:"Hiring, training and who owns growth"},
+    {area:null, std:"Manual work that eats our time", hc:"Manual work that eats our time"}
+  ];
+
+  var TIERS = [
+    {max:11, name:"In good shape", label:"Healthy", head:"You are in good shape.",
+     body:"Your business looks healthy. You have a steady flow of work, you know your numbers, and someone owns growth. Honestly, you probably do not need a consultant right now.",
+     hbody:"Your organization looks healthy. Referrals are steady, you know your pipeline and census numbers, and someone owns growth. Honestly, you probably do not need a consultant right now.",
+     fithead:"Best fit: not yet",
+     fit:"Keep doing what you are doing. Check back in about six months, or sooner if something changes, like a new hire, a slow quarter or a plan to expand.",
+     next:"If anything still feels off, a free 30 minute call is an easy way to get a second opinion."},
+    {max:21, name:"A few leaks", label:"Costing you growth", head:"You have a few leaks.",
+     body:"Nothing is broken, but a few things are costing you time or customers. These are usually fixable without a big commitment.",
+     hbody:"Nothing is broken, but a few things are costing you referrals or admissions. These are usually fixable without a big commitment.",
+     fithead:"Best fit: a small project or a Growth Snapshot",
+     fit:"A small project, like a tracker or a follow up routine, or a two week Growth Snapshot is often the right size of help.",
+     next:"Next step: book a free 30 minute discovery call to talk through your top three areas."},
+    {max:31, name:"Real bottlenecks", label:"Needs attention", head:"You have real bottlenecks.",
+     body:"Several parts of the path from first call to loyal customer are slowing you down, and it is probably holding back revenue.",
+     hbody:"Several parts of the path from referral to admission to repeat referral source are slowing you down, and it is probably holding back census.",
+     fithead:"Best fit: a Growth Snapshot",
+     fit:"A two week Growth Snapshot would show where the biggest leaks are and give you a written 90 day roadmap.",
+     next:"Next step: book a free 30 minute discovery call. I will tell you honestly which level fits."},
+    {max:39, name:"Growth is stalling", label:"Urgent attention", head:"Growth is stalling.",
+     body:"Growth needs an owner and a plan right now, and it is hard to do alone.",
+     fithead:"Best fit: a Fractional BD Lead conversation",
+     fit:"A part time senior business development lead, without a full time salary, could be the right fit. We would start with a conversation about what is happening and what you need most.",
+     next:"Next step: book a free 30 minute discovery call."}
+  ];
+
+  var $ = function(id){return document.getElementById(id)};
+  var idx = 0, answers = [], profile = {}, lastResult = null, picked = [];
+
+  function show(id){["intro","about","quiz","result"].forEach(function(s){$(s).classList.toggle("hide", s!==id)}); window.scrollTo(0,0);}
+
+  function render(){
+    var q = QUESTIONS[idx]; var hq = profile.hc ? HC_QUESTIONS[idx] : null;
+    $("qarea").textContent = LABEL[q.a];
+    $("qtext").textContent = hq ? hq.q : q.q;
+    $("count").textContent = "Question " + (idx+1) + " of " + QUESTIONS.length;
+    $("bar").style.width = (idx/QUESTIONS.length*100) + "%";
+    var box = $("opts"); box.innerHTML = "";
+    (hq ? hq.o : q.o).forEach(function(text, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt" + (answers[idx]===i ? " sel" : "");
+      b.textContent = text;
+      b.addEventListener("click", function(){ answers[idx] = i; next(); });
+      box.appendChild(b);
+    });
+    $("backBtn").style.visibility = idx===0 ? "hidden" : "visible";
+  }
+
+  function next(){
+    if(idx < QUESTIONS.length-1){ idx++; render(); }
+    else { finish(); }
+  }
+
+  function compute(ans){
+    var area = {Win:0,Welcome:0,Keep:0,See:0,Team:0}, total = 0;
+    QUESTIONS.forEach(function(q,i){ var s = ans[i]||0; area[q.a]+=s; total+=s; });
+    var hb = {}; (profile.hurdles||[]).forEach(function(k,i){ var a = HURDLES[k].area; if(a){ hb[a] = (hb[a]||0) + (3-i); } });
+    var ranked = AREAS.map(function(n,order){return {n:n, s:area[n], pct:area[n]/AREA_MAX[n], order:order}})
+      .sort(function(x,y){return y.pct-x.pct || (hb[y.n]||0)-(hb[x.n]||0) || x.order-y.order});
+    var tier = TIERS.filter(function(t){return total<=t.max})[0];
+    var fithead = tier.fithead, fit = tier.fit;
+    var top = ranked[0].n;
+    if(tier===TIERS[0] && ranked[0].pct>=0.75){
+      var HOT = {Win:"getting new business", Welcome:"welcoming new customers", Keep:"keeping customers and getting referrals", See:"seeing your numbers", Team:"who owns growth"};
+      if(profile.hc){ HOT = {Win:"getting referrals and admissions", Welcome:"converting referrals into admissions", Keep:"repeat referrals and staying in touch with sources", See:"seeing your pipeline and census", Team:"who owns growth"}; }
+      tier = {hot:top, name:"Mostly healthy, one hot spot", label:"Healthy, with a hot spot", head:"You are mostly healthy, with one hot spot: " + LABEL[top] + ".",
+        body:"Most of your " + (profile.hc ? "organization" : "business") + " looks solid, but one area stands out: " + LABEL[top] + " (" + HOT[top] + "). That is your hot spot, and it is worth a closer look before it grows into a bigger problem.",
+        next:"Next step: book a free 30 minute discovery call to talk through that one area."};
+      fithead = "Best fit: a small project";
+      fit = "A small, focused project on " + HOT[top] + " is likely the right size of help. You do not need a big engagement.";
+    }
+    if(tier===TIERS[1] && top==="See"){ fithead="Best fit: a small project"; fit="Your biggest gap is visibility, so a simple tracker or dashboard is a good first project. A two week Growth Snapshot is the next step up if you want the full picture."; }
+    if(tier===TIERS[1] && top==="Team"){ fithead="Best fit: a Team and Hiring Review"; fit="Your biggest gap is who owns growth, so a four week Team and Hiring Review may be the right size of help. A small project or Growth Snapshot is the lighter option."; }
+    if(tier===TIERS[2] && (top==="Team" || area.Team>=4)){ fithead="Best fit: a Team and Hiring Review, plus a Growth Snapshot"; fit="Your team and ownership score is high, so a four week Team and Hiring Review is worth a look. A two week Growth Snapshot would show the biggest leaks across the whole path."; }
+    return {total:total, area:area, ranked:ranked, tier:tier, fithead:fithead, fit:fit};
+  }
+
+  function finish(){
+    $("bar").style.width = "100%";
+    var r = compute(answers); lastResult = r;
+    $("rtier").textContent = r.tier.name;
+    $("rhead").textContent = r.tier.head;
+    var hs = profile.hurdles || [];
+    var echo = $("recho"); echo.innerHTML = "";
+    if(hs.length || profile.details){
+      var h = document.createElement("h3"); h.textContent = "What you told me";
+      var p1 = document.createElement("p"); p1.style.margin = "0";
+      echo.appendChild(h); if(hs.length){ p1.textContent = "Your top hurdles, in your order:"; echo.appendChild(p1); hs.forEach(function(k,i){ var li = document.createElement("p"); li.style.margin = "4px 0 0"; var H = HURDLES[k]; li.textContent = (i+1) + ". " + (profile.hc ? H.hc : H.std) + (H.area ? " (" + LABEL[H.area] + ")" : ""); echo.appendChild(li); }); }
+      if(profile.details){ var p2 = document.createElement("p"); p2.style.margin = "8px 0 0"; p2.textContent = "In your words: " + profile.details; echo.appendChild(p2); }
+      var ar = hs.length ? HURDLES[hs[0]].area : null;
+      if(ar){
+        var p3 = document.createElement("p"); p3.style.margin = "8px 0 0";
+        var inTop = r.ranked.slice(0,3).some(function(x){return x.n===ar});
+        p3.textContent = inTop ? ("That lines up with your results below. " + LABEL[ar] + " is one of your top areas.") : ("Your quiz answers point to other areas first, but " + LABEL[ar] + " is worth a look on our call.");
+        echo.appendChild(p3);
+      }
+      echo.style.display = "block";
+    } else { echo.style.display = "none"; }
+    var pct = Math.round(r.total / 39 * 100), health = 100 - pct;
+    $("rscore").innerHTML = "<strong>Business health: " + health + " out of 100 (" + r.tier.label + ")</strong><button type=\"button\" class=\"infobtn\" id=\"scoreInfo\" aria-label=\"How is this score calculated?\">i</button>";
+    $("scoreModalBody").innerHTML = "<p>Think of it like a checkup. Each question gets 0 to 3 points. 0 means no problem. 3 means a big problem.</p>" +
+      "<p>Your answers added up to <strong>" + r.total + " out of 39</strong> possible problem points. That is " + pct + "% of the most problems possible.</p>" +
+      "<p>Your health score is what is left out of 100: 100 minus " + pct + " is <strong>" + health + "</strong>. A higher score means a healthier business.</p>";
+    $("scoreInfo").addEventListener("click", function(){ $("scoreModal").classList.add("open"); $("scoreClose").focus(); });
+    $("rbody").textContent = (profile.hc && r.tier.hbody) ? r.tier.hbody : r.tier.body;
+    var box = $("rareas"); box.innerHTML = "";
+    r.ranked.slice(0,3).forEach(function(a, i){
+      var d = document.createElement("div"); d.className = "areabox";
+      var s = document.createElement("strong"); s.textContent = (i+1) + ". " + LABEL[a.n] + (r.tier.hot===a.n ? "  HOT SPOT" : "");
+      if(r.tier.hot===a.n){ d.style.borderLeftColor = "#c0262d"; }
+      var t = document.createElement("span"); t.textContent = (profile.hc ? AREA_TEXT_HC : AREA_TEXT)[a.n];
+      d.appendChild(s); d.appendChild(t); box.appendChild(d);
+    });
+    $("rfithead").textContent = r.fithead;
+    var SVC = [
+     {k:"not yet", def:"\"Not yet\" means your business does not need outside help right now. Your routines and numbers are doing their job.",
+      how:"Nothing needs to change today. Keep doing what is working, and check back in about six months, or sooner if something changes, like a new hire, a slow quarter or a plan to expand.",
+      hhow:"Nothing needs to change today. Keep doing what is working, and check back in about six months, or sooner if something changes, like a new liaison, a census dip or a plan to expand.",
+      why:"That is a good place to be. If anything still feels off, a free call is an easy way to get a second opinion."},
+     {k:"small project", def:"A small project is a focused, fixed-scope fix to one specific part of your business, such as a tracker, a follow up routine or a simple dashboard.",
+      how:"We would pick the one area causing the most pain, and I would build the fix with you and hand it over ready to use. Your day to day barely changes while I work. You answer a few questions and review the result.",
+      why:"You get a quick win without a big commitment, and you see how I work before deciding on anything bigger."},
+     {k:"Growth Snapshot", def:"A Growth Snapshot is a two week diagnostic of how customers find you, join you and stay with you. It ends with a prioritized 90 day roadmap.",
+      hdef:"A Growth Snapshot is a two week diagnostic of how referrals find you, become admissions and turn into repeat referral sources. It ends with a prioritized 90 day roadmap.",
+      how:"I would talk with you in a couple of short conversations, look at how leads and customers move through your business today, and find where revenue is slipping. Then we walk through the plan together.",
+      hhow:"I would talk with you in a couple of short conversations, look at how referrals move from first contact to admission and beyond, and find where census is slipping. Then we walk through the plan together.",
+      why:"You stop guessing. You get a written plan that names the few things worth fixing first, and you can use it with me, with your own team or on your own."},
+     {k:"Team and Hiring Review", def:"A Team and Hiring Review is a four week assessment of who owns sales and growth in your business, how your current team is performing, and whether your hiring approach fits your goals.",
+      how:"I would look at roles, goals and how your sales or growth people spend their time, and at how you hire. You share how things work today, and I give you straight, practical recommendations.",
+      why:"You get an honest outside view of your people and hiring, so you can decide who does what with confidence."},
+     {k:"Fractional BD Lead", def:"A Fractional BD Lead is a part time senior business development leader who owns your sales and growth plan and its execution, without a full time salary.",
+      how:"We would start with a conversation about what is happening and what you need most. Then I would work a set number of hours each week alongside you, running outreach, referral partners and follow up, and reporting on results.",
+      why:"You get senior level growth help at a fraction of the cost of a full time hire, and you are no longer doing it all yourself."}
+    ];
+    var lowHead = r.fithead.toLowerCase();
+    var chosen = SVC.filter(function(x){ return lowHead.indexOf(x.k.toLowerCase()) > -1; });
+    if(chosen.length){ $("rfit").textContent = chosen.map(function(x){return (profile.hc && x.hdef) ? x.hdef : x.def}).join(" "); }
+    var hb = $("rhelp"); hb.innerHTML = "";
+    if(chosen.length){
+      var t = document.createElement("p"); t.style.cssText = "margin:0 0 6px;font-weight:700"; t.textContent = "What that means:"; hb.appendChild(t);
+      chosen.forEach(function(x){
+        if(chosen.length > 1){ var n = document.createElement("p"); n.style.cssText = "margin:8px 0 2px;font-weight:700"; n.textContent = x.k.charAt(0).toUpperCase() + x.k.slice(1); hb.appendChild(n); }
+        var p1 = document.createElement("p"); p1.style.cssText = "margin:0 0 6px";
+        var b1 = document.createElement("strong"); b1.textContent = x.k === "not yet" ? "What to do now: " : "How it works with your business: ";
+        p1.appendChild(b1); p1.appendChild(document.createTextNode((profile.hc && x.hhow) ? x.hhow : x.how)); hb.appendChild(p1);
+        var p2 = document.createElement("p"); p2.style.cssText = "margin:0 0 6px";
+        var b2 = document.createElement("strong"); b2.textContent = x.k === "not yet" ? "Why that is good news: " : "Why consider it: ";
+        p2.appendChild(b2); p2.appendChild(document.createTextNode(x.why)); hb.appendChild(p2);
+      });
+    } else { $("rfit").textContent = r.fit; }
+    $("rnext").textContent = r.tier.next;
+    $("sendMsg").textContent = ""; $("sendMsg").className = "small";
+    show("result");
+  }
+
+  function isHc(){ return $("industry").value === "Healthcare or senior care"; }
+  function renderHurdles(){
+    var box = $("hurdles"); box.innerHTML = "";
+    HURDLES.forEach(function(H,k){
+      var r = picked.indexOf(k), b = document.createElement("button");
+      b.type = "button"; b.className = "opt" + (r>-1 ? " sel" : "");
+      b.textContent = (r>-1 ? (r+1) + ". " : "") + (isHc() ? H.hc : H.std);
+      b.addEventListener("click", function(){
+        var j = picked.indexOf(k);
+        if(j>-1){ picked.splice(j,1); }
+        else if(picked.length<3){ picked.push(k); }
+        else { $("f-issue").classList.add("bad"); $("e-issue").textContent = "You have three. Tap one to remove it first."; return; }
+        $("f-issue").classList.remove("bad"); $("e-issue").textContent = "";
+        renderHurdles();
+      });
+      box.appendChild(b);
+    });
+  }
+  renderHurdles();
+  $("industry").addEventListener("change", renderHurdles);
+  $("startBtn").addEventListener("click", function(){ show("about"); });
+  $("beginBtn").addEventListener("click", function(){
+    var ok = true, first = null;
+    [["size","Please choose how many people work in your business to continue."],
+     ["industry","Please choose what best describes your business to continue."]].forEach(function(f){
+      var bad = !$(f[0]).value;
+      $("f-"+f[0]).classList.toggle("bad", bad);
+      $("e-"+f[0]).textContent = bad ? f[1] : "";
+      if(bad){ ok = false; if(!first){ first = f[0]; } }
+    });
+    if(!ok){ $(first).focus(); return; }
+    profile = {size:$("size").value, industry:$("industry").value, hurdles:picked.slice(), hc:isHc(), details:$("frustration").value.trim()};
+    idx = 0; answers = []; show("quiz"); render();
+  });
+  ["size","industry"].forEach(function(id){
+    $(id).addEventListener("change", function(){ if($(id).value){ $("f-"+id).classList.remove("bad"); $("e-"+id).textContent = ""; } });
+  });
+  $("backBtn").addEventListener("click", function(){ if(idx>0){ idx--; render(); } });
+  function closeScore(){ $("scoreModal").classList.remove("open"); if($("scoreInfo")){ $("scoreInfo").focus(); } }
+  $("scoreClose").addEventListener("click", closeScore);
+  $("scoreModal").addEventListener("click", function(e){ if(e.target === $("scoreModal")){ closeScore(); } });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && $("scoreModal").classList.contains("open")){ closeScore(); } });
+  $("againBtn").addEventListener("click", function(){ idx=0; answers=[]; picked=[]; ["size","industry"].forEach(function(id){$(id).value="";$("f-"+id).classList.remove("bad");$("e-"+id).textContent="";}); $("frustration").value=""; renderHurdles(); show("intro"); });
+
+  $("emailForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = $("email").value.trim(), msg = $("sendMsg");
+    if(!email){ msg.textContent = "Please enter an email address first."; return; }
+    if(!lastResult){ return; }
+    var r = lastResult;
+    var payload = {
+      access_key: WEB3FORMS_KEY,
+      subject: "Daybreak quiz result: " + r.tier.name + " (" + r.total + "/39)",
+      from_name: "Daybreak quiz",
+      email: email,
+      score: r.total + " of 39",
+      tier: r.tier.name,
+      top_three_areas: r.ranked.slice(0,3).map(function(a){return LABEL[a.n] + " (" + a.s + "/" + AREA_MAX[a.n] + ")"}).join(", "),
+      recommended_fit: r.fithead,
+      business_size: profile.size || "not given",
+      industry: profile.industry || "not given",
+      top_hurdles: (profile.hurdles||[]).map(function(k,i){return (i+1) + ". " + (profile.hc ? HURDLES[k].hc : HURDLES[k].std)}).join("; ") || "not given",
+      extra_details: profile.details || "none",
+      botcheck: e.target.botcheck.checked ? "1" : ""
+    };
+    if(WEB3FORMS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY"){
+      msg.textContent = "Preview mode: the email key is not set yet, so nothing was sent.";
+      return;
+    }
+    $("sendBtn").disabled = true; msg.textContent = "Sending...";
+    fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(payload)})
+      .then(function(res){return res.json()})
+      .then(function(j){
+        if(j.success){ msg.textContent = "Thank you. I will be in touch soon."; msg.className = "ok"; }
+        else { msg.textContent = "Something went wrong. Please email brian.rucker@daybreakbusinessworks.com instead."; $("sendBtn").disabled = false; }
+      })
+      .catch(function(){ msg.textContent = "Something went wrong. Please email brian.rucker@daybreakbusinessworks.com instead."; $("sendBtn").disabled = false; });
+  });
+
+  // Expose scoring for testing
+  window.__quizCompute = compute;
+})();
+</script>
+</body>
+</html>
