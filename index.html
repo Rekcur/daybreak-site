@@ -92,6 +92,10 @@
   .card h3{margin:0 0 6px;font-size:19px;color:var(--deep)}
   .card p{margin:0;color:var(--muted);font-size:17px}
   .mist{background:var(--mist)}
+  .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .val{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--sun);border-radius:12px;padding:26px 26px 28px}
+  .val h3{margin:0 0 10px;font-size:22px;color:var(--deep)}
+  .val p{margin:0;color:var(--muted);font-size:17px}
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;counter-reset:s}
   .step{counter-increment:s}
   .step::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--deep);color:#fff;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;margin-bottom:12px}
@@ -286,6 +290,18 @@
         <div class="step"><h3>Assessment</h3><p>A quick look at how your business runs, from numbers to workflow.</p></div>
         <div class="step"><h3>Roadmap</h3><p>A clear plan with a clear price, so you know exactly what you get.</p></div>
         <div class="step"><h3>Execution</h3><p>We put the plan into action together, with the tools and coaching your team needs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="values">
+    <div class="wrap">
+      <h2>Core Values</h2>
+      <p class="sub">The principles behind every engagement.</p>
+      <div class="vals">
+        <div class="val"><h3>Straight Talk</h3><p>You get an honest read, even when it is not what you hoped to hear. I do the right thing even when it costs me, including telling you when you do not need a consultant.</p></div>
+        <div class="val"><h3>Results You Can Measure</h3><p>Every engagement starts with a clear goal and a number to track. If we cannot show progress, we change the plan.</p></div>
+        <div class="val"><h3>Built for Your Team</h3><p>A plan only works if your people use it. I start by listening and coaching, then build a process your team will actually want to follow.</p></div>
       </div>
     </div>
   </section>
