@@ -885,10 +885,10 @@
     fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(payload)})
       .then(function(res){return res.json()})
       .then(function(j){
-        if(j.success){ msg.textContent = "Thank you, " + firstName + ", for taking the quiz and for your interest in Daybreak Business Works. I will review your answers myself and be in touch soon with my personal analysis of your results. If you have questions in the meantime, email me at brian.rucker@daybreakbusinessworks.com or call 707-500-0141."; msg.className = "ok"; }
-        else { msg.textContent = "Something went wrong. Please email brian.rucker@daybreakbusinessworks.com instead."; $("sendBtn").disabled = false; }
+        if(j.success){ msg.textContent = "Thank you, " + firstName + ", for taking the quiz and for your interest in Daybreak Business Works. I will review your answers myself and be in touch soon with my personal analysis of your results. If you have questions in the meantime, email me at brian@daybreakbusinessworks.com or call 707-500-0141."; msg.className = "ok"; }
+        else { msg.textContent = "Something went wrong. Please email brian@daybreakbusinessworks.com instead."; $("sendBtn").disabled = false; }
       })
-      .catch(function(){ msg.textContent = "Something went wrong. Please email brian.rucker@daybreakbusinessworks.com instead."; $("sendBtn").disabled = false; });
+      .catch(function(){ msg.textContent = "Something went wrong. Please email brian@daybreakbusinessworks.com instead."; $("sendBtn").disabled = false; });
   });
 
 
@@ -987,7 +987,7 @@
     doc.textWithLink("calendly.com/brian-rucker-daybreakbusinessworks/30min", M+16, cy+20, {url:"https://calendly.com/brian-rucker-daybreakbusinessworks/30min"});
     color(INK);
     doc.text("Brian Rucker, Founder and Chief Problem Solver", M+16, cy+42);
-    doc.text("707-500-0141  |  brian.rucker@daybreakbusinessworks.com", M+16, cy+58);
+    doc.text("707-500-0141  |  brian@daybreakbusinessworks.com", M+16, cy+58);
     y += 104 + 14;
     para("This is a quick self check, not a full review. Your answers are not shared unless you submit your email, and then only with Brian.", 9.5, "normal", MUTED, 0);
     footer();
